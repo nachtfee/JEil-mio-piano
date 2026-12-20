@@ -276,6 +276,7 @@ V.oggi=()=>{const L=day(cur),P=plan(cur),tr=trainFor(cur),tot=[0,0,0,0,0];for(co
  return `<div class="row between datebar"><button onclick="go(-1)">‹</button><b>${cur===TODAY?'Oggi':''} ${new Date(cur+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b><button onclick="go(1)">›</button></div>
  ${due&&cur===TODAY?`<div class="card" style="border-color:var(--g)"><b>È il momento della revisione settimanale</b><p class="note">Controllo i tuoi dati e, se serve, aggiusto il piano.</p><button class="p" onclick="show('misure')">Vai alla revisione</button></div>`:''}
  ${cur===TODAY?coach():''}
+  ${cur===TODAY&&!S.calDone?`<div class="card amw"><b>🔔 Fatti avvisare da me anche con l'app chiusa</b><p class="note">Un tocco: aggiungo la tua giornata al calendario del telefono e ti chiamo io a ogni orario.</p><div class="row"><button class="p grow" onclick="calendar()">Attiva gli avvisi</button><button onclick="S.calDone=1;save();render()">Già fatto</button></div></div>`:''}
   ${hero(L,P,tot)}
   ${missionCard()}
   ${T('07:30','Sveglia e peso')}
@@ -341,7 +342,7 @@ window.calendar=()=>{const z=n=>String(n).padStart(2,'0'),d=new Date(),ymd=d.get
  const td=S.profile.trainDays;if(td.length)ev.push(['1830','Palestra','Oggi tocca a te. Anche una seduta corta conta.','FREQ=WEEKLY;BYDAY='+td.map(i=>BY[i]).join(',')]);
  if(td.length<7)ev.push(['1830','Camminata 30-45 minuti','Passo svelto, anche divisa in due.','FREQ=WEEKLY;BYDAY='+[0,1,2,3,4,5,6].filter(i=>!td.includes(i)).map(i=>BY[i]).join(',')]);
  const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Il mio piano//IT\r\n'+ev.map((e,i)=>`BEGIN:VEVENT\r\nUID:piano-${i}@ilmiopiano\r\nDTSTAMP:${ymd}T000000Z\r\nDTSTART:${ymd}T${e[0]}00\r\nDURATION:PT15M\r\nRRULE:${e[3]}\r\nSUMMARY:${e[1]}\r\nDESCRIPTION:${e[2]}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${e[1]}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`).join('')+'END:VCALENDAR\r\n';
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='il-mio-piano.ics';a.click()};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='il-mio-piano.ics';a.click();S.calDone=1;save();setTimeout(render,500)};
 window.askNotif=async()=>{if(!('Notification' in window))return alert('Notifiche non disponibili su questo dispositivo.');const p=await Notification.requestPermission();if(p==='granted')schedule();render()};
 V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori</h2><p class="note">Scelti per te tra i prodotti Nutrilite su amway.it, alle dosi dell'etichetta. Portali al medico insieme alle analisi: la vitamina D va confermata dal valore nel sangue.</p>
  <details><summary class="note">Perché questi tre</summary><ul class="ing"><li><b>Vitamina D</b> (1 compressa = 15 µg): in inverno e con peso alto è la carenza più comune. Con il pranzo, perché senza cistifellea si assorbe meglio insieme al cibo.</li><li><b>Omega-3 Triple Strength</b> (1 perla = EPA 286 mg + DHA 214 mg): mangi soprattutto pesce bianco, che ne ha poco. Sempre a stomaco pieno. Contiene pesce.</li><li><b>All Plant Protein</b> (1 misurino da 10 g = 8 g di proteine): senza latte, solo nei giorni in cui il menu resta sotto 100 g di proteine. Contiene soia e glutine.</li></ul></details>
