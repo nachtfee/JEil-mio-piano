@@ -239,7 +239,7 @@ B:['Allenamento B',[
 const DAYS=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 const FLOOR=1300;
 /* ---------- STATO ---------- */
-const K='jessica-v1';
+const K='jessica-v1';const VER=13;
 const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDays:[1,4],persons:2,blood:''},
  kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
@@ -479,7 +479,7 @@ V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori<
  ${Object.keys(S.rep||{}).length?`<div class="card"><h2>Cibi che hai cambiato</h2><p class="note">Per cambiarne un altro tocca "cambia" accanto a un ingrediente, in qualsiasi pasto.</p>${Object.keys(S.rep).filter(k=>F[k]).map(k=>`<div class="row between" style="margin:8px 0"><span>${esc(F[k][0])} → <b>${S.rep[k]&&F[S.rep[k]]?esc(F[S.rep[k]][0]):'non lo vuoi'}</b></span><button class="s" onclick="unRep('${k}')">Ripristina</button></div>`).join('')}</div>`:''}
  <div class="card"><h2>Stomaco e digestione</h2><ul class="ing"><li>Ogni pasto del piano resta sotto circa 25 g di grassi: senza cistifellea i grassi vanno distribuiti, non concentrati.</li><li>Cotture: forno, vapore, piastra, padella antiaderente. Olio a crudo, niente fritti.</li><li>Tre pasti e uno spuntino a orari regolari: lo stomaco vuoto a lungo peggiora la gastrite.</li><li>Pomodoro, arancia e peperoni danno fastidio? Usa "Cambia" e segna lo stomaco ogni sera: la revisione settimanale ne tiene conto.</li><li>Integratori sempre a stomaco pieno.</li></ul></div>
  <div class="card"><h2>Caffè, dolci, alcol, ristorante</h2><ul class="ing"><li>Caffè: meglio dopo aver mangiato qualcosa, non a stomaco vuoto.</li><li>Dolce: uno spuntino del piano contiene già cioccolato fondente; un dolce fuori piano a settimana non rovina niente.</li><li>Alcol: irrita la gastrite e pesa sulle calorie. Se bevi, un bicchiere con il pasto.</li><li>Ristorante: pesce o carne alla griglia, verdura, un solo tra pane, pasta e dolce. Il giorno dopo si riparte dal piano, senza compensare.</li></ul></div>
- <div class="card"><h2>I miei dati</h2><p class="note">Tutto resta solo su questo telefono. Fai un backup ogni tanto.</p><div class="row"><button onclick="exportD()">Esporta backup</button><label class="btn" style="margin:0;color:var(--tx);font-size:16px">Importa<input type="file" accept="application/json" hidden onchange="importD(this.files[0])"></label></div></div>
+ <p class="note" style="text-align:center">Versione ${VER}</p><div class="card"><h2>I miei dati</h2><p class="note">Tutto resta solo su questo telefono. Fai un backup ogni tanto.</p><div class="row"><button onclick="exportD()">Esporta backup</button><label class="btn" style="margin:0;color:var(--tx);font-size:16px">Importa<input type="file" accept="application/json" hidden onchange="importD(this.files[0])"></label></div></div>
  <p class="note" style="padding:0 6px">Questa app è uno strumento di organizzazione, non sostituisce medico o dietista. Con dolore addominale, capogiri, stanchezza persistente o ciclo che salta: fermati e chiedi un parere.</p>`};
 V.setup=()=>`<div class="card"><h2>Benvenuta</h2><p class="note">Inserisci i tuoi dati una sola volta. Restano solo su questo telefono.</p><label>Nome</label><input id="un"><div class="grid2"><div><label>Data di nascita</label><input id="ub" type="date"></div><div><label>Altezza (cm)</label><input id="uh" inputmode="numeric"></div><div><label>Peso attuale (kg)</label><input id="uw" inputmode="decimal"></div><div><label>Peso obiettivo (kg)</label><input id="ug" inputmode="decimal"></div></div><p><button class="p" style="width:100%" onclick="setup()">Inizia</button></p></div>`;
 window.setup=()=>{const f=id=>parseFloat($(id).value.replace(',','.')),p=S.profile,h=f('uh'),w=f('uw'),g=f('ug'),b=$('ub').value;if(!b||!(h>120&&h<220)||!(w>35&&w<250)||!(g>35&&g<w))return alert('Controlla i dati: servono data di nascita, altezza, peso e un obiettivo più basso del peso attuale.');
@@ -494,7 +494,9 @@ function schedule(){if(!('Notification' in window)||Notification.permission!=='g
  const L=[['07:30','Buongiorno'+(S.profile.name?' '+S.profile.name:'')+'! Peso a digiuno e via.'],['08:00','Colazione: guarda cosa c\'è oggi.'],['13:00','Pranzo, e a fine pasto Vitamina D e Omega-3.'],['16:30','Spuntino e un bicchiere d\'acqua.'],['20:00','Cena: è già tutto pesato nell\'app.'],['21:30','Due tocchi: energia, sonno, fame, stress.']];
  if(trainFor(TODAY))L.push(['18:30','Oggi palestra: '+W[trainFor(TODAY)][0]]);
  const now=new Date();L.forEach(([t,m])=>{const[h,mi]=t.split(':'),d=new Date();d.setHours(+h,+mi,0,0);const ms=d-now;if(ms>0)setTimeout(()=>{navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Il mio piano',{body:m,icon:'icon-192.png'})):new Notification('Il mio piano',{body:m})},ms)})}
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;let rl=0;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})})}
 render();schedule();
 </script>
 </body>
