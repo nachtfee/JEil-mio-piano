@@ -37,7 +37,7 @@ nav button.on{color:#fff;background:var(--grad)}
 .pill{display:inline-block;background:var(--g2);color:var(--a);border-radius:99px;padding:2px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .mac{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;margin-top:8px}
 .mac b{display:block;font-size:17px}.mac span{font-size:11px;color:var(--mu)}
-ul.ing{margin:8px 0 0;padding-left:18px;font-size:14px;color:#b9bdc9}ul.ing b{color:var(--tx)}
+ul.ing,ol.ing{margin:8px 0 0;padding-left:18px;font-size:14px;color:#b9bdc9}ol.ing li{margin:5px 0;line-height:1.4}details.rc{border-top:1px solid var(--ln);padding:9px 0}details.rc summary{cursor:pointer}button.xs{padding:2px 9px;font-size:12px;border-radius:99px;margin-left:4px}.sheet{position:fixed;inset:0;background:#000b;z-index:100;display:flex;align-items:flex-end}.sbox{background:#17191f;border:1px solid var(--ln);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:18px 16px 30px;max-height:88vh;overflow:auto}.g6{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.g6 button{text-align:left;padding:11px 12px;font-size:14px}ul.ing b{color:var(--tx)}
 .scale button{width:44px;height:44px;padding:0;border-radius:50%;font-weight:700}.scale button.on{background:var(--grad);color:#fff;border-color:transparent}
 .note{font-size:13px;color:var(--mu)}.warn{color:var(--warn)}
 .done{opacity:.45;text-decoration:line-through}
@@ -106,39 +106,117 @@ bosco:['Frutti di bosco',57,0.7,14.5,0.3,2.4,'USDA','Frutta',171711],
 arancia:['Arancia',47,0.9,11.8,0.1,2.4,'USDA','Frutta',169097],
 mandorle:['Mandorle',579,21.1,21.6,49.9,12.5,'USDA','Dispensa',170567],
 parmigiano:['Parmigiano Reggiano',392,35.8,3.2,25,0,'USDA','Frigo',170848],
-ciocco:['Cioccolato fondente 70%',598,7.8,45.9,42.6,10.9,'USDA','Dispensa',170273]
+ciocco:['Cioccolato fondente 70%',598,7.8,45.9,42.6,10.9,'USDA','Dispensa',170273],
+melanzane:["Melanzane",25.0,1.0,5.9,0.2,3.0,'USDA',"Verdura",169228],
+asparagi:["Asparagi",20.0,2.2,3.9,0.1,2.1,'USDA',"Verdura",168389],
+zucca:["Zucca",45.0,1.0,11.7,0.1,2.0,'USDA',"Verdura",169295],
+funghi:["Funghi champignon",22.0,3.1,3.3,0.3,1.0,'USDA',"Verdura",169251],
+bietole:["Bietole",19.0,1.8,3.7,0.2,1.6,'USDA',"Verdura",169991],
+cetrioli:["Cetrioli",15.0,0.7,3.6,0.1,0.5,'USDA',"Verdura",168409],
+piselli:["Piselli surgelati",77.0,5.2,13.6,0.4,4.5,'USDA',"Surgelati",170016],
+carciofi:["Carciofi",47.0,3.3,10.5,0.1,5.4,'USDA',"Verdura",169205],
+barbabietole:["Barbabietole",43.0,1.6,9.6,0.2,2.8,'USDA',"Verdura",169145],
+porri:["Porri",61.0,1.5,14.2,0.3,1.8,'USDA',"Verdura",169246],
+radicchio:["Radicchio",23.0,1.4,4.5,0.2,0.9,'USDA',"Verdura",168564],
+rucola:["Rucola",25.0,2.6,3.6,0.7,1.6,'USDA',"Verdura",169387],
+cipolla:["Cipolla",40.0,1.1,9.3,0.1,1.7,'USDA',"Verdura",170000],
+passata:["Passata di pomodoro",38.0,1.6,9.0,0.2,1.9,'USDA',"Dispensa",170460],
+mais:["Mais dolce surgelato",88.0,3.0,20.7,0.8,2.1,'USDA',"Surgelati",168398],
+pere:["Pera",57.0,0.4,15.2,0.1,3.1,'USDA',"Frutta",169118],
+kiwi:["Kiwi",61.0,1.1,14.7,0.5,3.0,'USDA',"Frutta",168153],
+fragole:["Fragole",32.0,0.7,7.7,0.3,2.0,'USDA',"Frutta",167762],
+pesche:["Pesca",39.0,0.9,9.5,0.2,1.5,'USDA',"Frutta",169928],
+uva:["Uva",69.0,0.7,18.1,0.2,0.9,'USDA',"Frutta",174683],
+mandarini:["Mandarini",53.0,0.8,13.3,0.3,1.8,'USDA',"Frutta",169105],
+albicocche:["Albicocche",48.0,1.4,11.1,0.4,2.0,'USDA',"Frutta",171697],
+melone:["Melone",34.0,0.8,8.2,0.2,0.9,'USDA',"Frutta",169092],
+branzino:["Branzino / orata",97.0,18.4,0.0,2.0,0.0,'USDA',"Pesce e carne",175142],
+sogliola:["Sogliola / platessa",70.0,12.4,0.0,1.9,0.0,'USDA',"Pesce e carne",174196],
+sgombro:["Sgombro",205.0,18.6,0.0,13.9,0.0,'USDA',"Pesce e carne",175119],
+trota:["Trota",141.0,19.9,0.0,6.2,0.0,'USDA',"Pesce e carne",173717],
+spada:["Pesce spada",144.0,19.7,0.0,6.7,0.0,'USDA',"Pesce e carne",173703],
+calamari:["Calamari",92.0,15.6,3.1,1.4,0.0,'USDA',"Pesce e carne",174223],
+polpo:["Polpo",82.0,14.9,2.2,1.0,0.0,'USDA',"Pesce e carne",174218],
+vitello:["Fesa di vitello",107.0,21.3,0.0,1.8,0.0,'USDA',"Pesce e carne",175269],
+manzo:["Macinato magro di manzo (5% grassi)",137.0,21.4,0.0,5.0,0.0,'USDA',"Pesce e carne",171790],
+lonza:["Filetto di maiale",109.0,20.9,0.0,2.2,0.0,'USDA',"Pesce e carne",168249],
+albumi:["Albumi",52.0,10.9,0.7,0.2,0.0,'USDA',"Frigo",172183],
+tofu:["Tofu",144.0,17.3,2.8,8.7,2.3,'USDA',"Frigo",172475],
+cotto:["Prosciutto cotto",164.0,16.6,3.6,8.8,1.3,'USDA',"Frigo",173864],
+mozzarella:["Mozzarella light senza lattosio",254.0,24.3,2.8,15.9,0.0,'USDA',"Frigo",170847],
+ricotta:["Ricotta senza lattosio",138.0,11.4,5.1,7.9,0.0,'USDA',"Frigo",171248],
+cuscus:["Cous cous (secco)",376.0,12.8,77.4,0.6,5.0,'USDA',"Dispensa",169699],
+quinoa:["Quinoa (secca)",368.0,14.1,64.2,6.1,7.0,'USDA',"Dispensa",168874],
+orzo:["Orzo perlato (secco)",352.0,9.9,77.7,1.2,15.6,'USDA',"Dispensa",170284],
+gallette:["Gallette di riso integrale",387.0,8.2,81.5,2.8,4.2,'USDA',"Dispensa",170250],
+segale:["Pane di segale",259.0,8.5,48.3,3.3,5.8,'USDA',"Dispensa",172684],
+patdolci:["Patate dolci",86.0,1.6,20.1,0.1,3.0,'USDA',"Verdura",168482],
+bulgur:["Bulgur (secco)",342.0,12.3,75.9,1.3,12.5,'USDA',"Dispensa",170688],
+polenta:["Farina di mais per polenta",362.0,8.1,76.9,3.6,7.3,'USDA',"Dispensa",169697],
+piadina:["Piadina / tortilla integrale",310.0,9.8,45.9,9.8,9.8,'USDA',"Dispensa",174081],
+farceci:["Farina di ceci",387.0,22.4,57.8,6.7,10.8,'USDA',"Dispensa",174288],
+cannellini:["Fagioli cannellini in scatola",114.0,7.3,21.2,0.3,4.8,'USDA',"Dispensa",175204],
+fagrossi:["Fagioli rossi in scatola (sgocciolati)",124.0,8.0,21.5,1.1,5.5,'USDA',"Dispensa",174285],
+borlotti:["Fagioli borlotti cotti",136.0,9.3,24.5,0.5,8.6,'USDA',"Dispensa",173736],
+hummus:["Hummus",237.0,7.8,15.0,17.8,5.5,'USDA',"Frigo",174289],
+avocado:["Avocado",160.0,2.0,8.5,14.7,6.7,'USDA',"Frutta",171705],
+olive:["Olive nere",116.0,0.8,6.0,10.9,1.6,'USDA',"Dispensa",169094],
+semizucca:["Semi di zucca",559.0,30.2,10.7,49.0,6.0,'USDA',"Dispensa",170556],
+chia:["Semi di chia",486.0,16.5,42.1,30.7,34.4,'USDA',"Dispensa",170554],
+girasole:["Semi di girasole",584.0,20.8,20.0,51.5,8.6,'USDA',"Dispensa",170562],
+noci:["Noci",654.0,15.2,13.7,65.2,6.7,'USDA',"Dispensa",170187],
+nocciole:["Nocciole",628.0,14.9,16.7,60.8,9.7,'USDA',"Dispensa",170581],
+miele:["Miele",304.0,0.3,82.4,0.0,0.2,'USDA',"Dispensa",169640],
+marmellata:["Marmellata",278.0,0.4,68.9,0.1,1.1,'USDA',"Dispensa",169641],
+cacao:["Cacao amaro in polvere",228.0,19.6,57.9,13.7,37.0,'USDA',"Dispensa",169593],
+soia:["Bevanda di soia",54.0,3.3,6.3,1.8,0.6,'USDA',"Frigo",172446]
 };
-/* ---------- PASTI: [nome, {alimento:grammi}, preparazione] ---------- */
+/* ---------- RICETTE: [nome, {alimento:grammi per 1 persona}, passaggi, minuti, consiglio] ---------- */
 const M={
 c:[
-['Porridge ai frutti di bosco',{avena:45,latte:200,bosco:100,mandorle:10},'Cuoci l\'avena nel latte 3-4 minuti, aggiungi frutta e mandorle.'],
-['Yogurt, avena e banana',{yogurt:200,avena:30,banana:100,mandorle:10},'Tutto in una ciotola. Si prepara anche la sera prima.'],
-['Pane e uova al pomodoro',{pane:60,uova:110,pomodori:100},'Uova strapazzate in padella antiaderente, pane tostato.'],
-['Pane, bresaola e arancia',{pane:60,bresaola:50,arancia:200},'Colazione salata veloce, senza cottura.'],
-['Coppa di yogurt e frutti di bosco',{yogurt:200,bosco:150,avena:40},'Avena tostata 2 minuti in padella per renderla croccante.']],
+["Pancake proteici con frutti di bosco", {"avena": 40, "albumi": 120, "banana": 50, "yogurt": 80, "bosco": 100}, ["Frulla avena, albumi e banana fino a una pastella liscia.", "Cuoci 3-4 pancake in padella antiaderente calda, senza olio: 2 minuti per lato, girali quando fanno le bolle.", "Servili con lo yogurt sopra e i frutti di bosco."], 10, "Avanza pastella? In frigo dura fino a domani in un barattolo chiuso."],
+["Overnight oats cacao e banana", {"avena": 40, "yogurt": 120, "latte": 120, "cacao": 6, "banana": 80}, ["La sera: in un barattolo mescola avena, yogurt, latte e cacao.", "Chiudi e lascia in frigo tutta la notte.", "Al mattino aggiungi la banana a rondelle. Si mangia fredda, anche in ufficio."], 5, "Preparane 2 barattoli insieme: hai pronta anche la colazione di domani."],
+["Toast con avocado e uovo in camicia", {"segale": 70, "avocado": 35, "uova": 55, "albumi": 60, "pomodori": 80}, ["Tosta il pane.", "Schiaccia l'avocado con un pizzico di sale e spalmalo sul pane.", "Cuoci uovo e albumi in camicia (acqua che sobbolle, 3 minuti) o strapazzati in padella antiaderente.", "Mettili sul toast, pomodorini a fette di lato."], 10, "Niente limone sull'avocado: per lo stomaco meglio solo un pizzico di sale."],
+["Porridge proteico mela e cannella", {"avena": 40, "latte": 200, "albumi": 60, "mela": 130}, ["Scalda latte e avena, mescola 3 minuti.", "Fuori dal fuoco aggiungi gli albumi mescolando veloce: diventa cremoso e più proteico.", "Sopra la mela a cubetti e cannella a piacere."], 8, "La mela puoi cuocerla 2 minuti insieme all'avena: è più dolce e più digeribile."],
+["Yogurt bowl croccante con fragole", {"yogurt": 200, "avena": 35, "fragole": 150, "miele": 6}, ["Tosta l'avena 2 minuti in padella asciutta, finché profuma.", "In una ciotola: yogurt, fragole a pezzi, avena croccante sopra.", "Un filo di miele."], 5, "Fuori stagione usa frutti di bosco surgelati: lasciali scongelare la sera in frigo."],
+["Frittatina di albumi e spinaci", {"albumi": 150, "uova": 55, "spinaci": 100, "pane": 50}, ["Appassisci gli spinaci 2 minuti in padella antiaderente con un cucchiaio d'acqua.", "Sbatti uovo e albumi con un pizzico di sale e versali sopra.", "Coperchio, fuoco basso, 4-5 minuti. Servi col pane tostato."], 10, "Gli spinaci surgelati vanno benissimo e costano meno."],
+["Crêpes di ceci con prosciutto cotto", {"farceci": 40, "albumi": 60, "cotto": 50, "rucola": 30, "arancia": 150}, ["Mescola farina di ceci, albumi, 60 ml d'acqua e un pizzico di sale. Lascia riposare 5 minuti.", "Cuoci 2 crêpes sottili in padella antiaderente, un minuto per lato.", "Farciscile con prosciutto cotto e rucola. L'arancia a parte."], 12, "Colazione salata senza lattosio e senza glutine."],
+["Muffin fit avena e mirtilli", {"avena": 40, "albumi": 80, "yogurt": 60, "banana": 50, "bosco": 60}, ["Forno a 180°. Frulla avena, albumi, yogurt e banana.", "Aggiungi i mirtilli interi e versa in 3 pirottini.", "20 minuti di forno. Questa dose è 1 colazione (3 muffin)."], 25, "Fanne la domenica una dose per 3 giorni: in frigo restano morbidi."]],
 p:[
-['Riso, pollo e zucchine',{riso:70,pollo:140,zucchine:250,olio:10},'Pollo a dadini e zucchine in padella, riso bollito. Ottimo in schiscetta.'],
-['Pasta integrale tonno e pomodorini',{pasta:70,tonno:120,pomodori:200,olio:8},'Buona anche fredda.'],
-['Farro con ceci, tonno e peperoni',{farro:50,ceci:120,tonno:80,peperoni:200,olio:8},'Peperoni al forno o in padella, tutto insieme. Si conserva 2 giorni.'],
-['Insalata di patate, uova, tonno e fagiolini',{patate:220,uova:110,tonno:60,fagiolini:200,olio:5},'Patate e fagiolini lessi, uova sode.'],
-['Riso con gamberi e zucchine',{riso:70,gamberi:150,zucchine:200,olio:8},'Gamberi saltati 3 minuti con zucchine a rondelle.'],
-['Pasta e lenticchie con bresaola',{pasta:60,lenticchie:150,carote:100,bresaola:40,olio:8},'Soffritto leggero di carota, lenticchie, pasta corta. Bresaola a parte come antipasto.'],
-['Panino al tacchino e insalatona',{pane:80,tacchino:140,insalata:150,pomodori:150,olio:10},'Tacchino alla piastra, insalata a parte.']],
+["Poke bowl di salmone", {"riso": 55, "salmone": 120, "avocado": 25, "cetrioli": 100, "carote": 80, "mais": 40}, ["Cuoci il riso, sciacqualo e lascialo raffreddare.", "Taglia il salmone a cubetti e scottalo 2 minuti in padella (meglio cotto per lo stomaco).", "Componi la ciotola: riso, salmone, cetrioli, carote a julienne, mais e avocado.", "Un cucchiaino di salsa di soia, niente piccante."], 20, "In schiscetta tieni a parte l'avocado e aggiungilo al momento."],
+["Insalata di farro, pollo e verdure grigliate", {"farro": 60, "pollo": 120, "zucchine": 150, "melanzane": 100, "pomodori": 80, "olio": 8}, ["Lessa il farro (circa 20 minuti con quello perlato).", "Griglia pollo, zucchine e melanzane a fette.", "Taglia tutto a pezzi e unisci al farro con i pomodorini.", "Olio a crudo, basilico, un pizzico di sale."], 30, "Si conserva 2 giorni: perfetta da portare al lavoro."],
+["Quinoa bowl con pollo, peperoni e hummus", {"quinoa": 60, "pollo": 120, "peperoni": 150, "rucola": 40, "hummus": 30}, ["Sciacqua la quinoa e cuocila 15 minuti in acqua salata.", "Cuoci in padella il pollo a straccetti e i peperoni a listarelle.", "Metti tutto in ciotola sulla rucola, con un cucchiaio di hummus come salsa."], 25, "I peperoni cotti sono più digeribili di quelli crudi."],
+["Piadina integrale tacchino e verdure", {"piadina": 60, "tacchino": 110, "hummus": 30, "insalata": 50, "carote": 60, "pomodori": 80}, ["Cuoci il tacchino alla piastra e taglialo a strisce.", "Scalda la piadina 30 secondi per lato.", "Spalma l'hummus, aggiungi tacchino, insalata, carote grattugiate e pomodori.", "Arrotola stretta e taglia a metà."], 15, "Avvolta nella carta stagnola si porta ovunque."],
+["Pasta integrale tonno, zucchine e pomodorini", {"pasta": 70, "tonno": 100, "zucchine": 200, "pomodori": 100, "olio": 8}, ["Metti a bollire l'acqua per la pasta.", "In padella cuoci le zucchine a rondelle con un cucchiaio d'acqua, poi i pomodorini.", "Aggiungi il tonno sgocciolato a fuoco spento.", "Scola la pasta, saltala nel sugo, olio a crudo."], 20, "Buona anche fredda il giorno dopo."],
+["Cous cous con gamberi e verdure", {"cuscus": 60, "gamberi": 150, "zucchine": 120, "peperoni": 100, "olio": 8}, ["Copri il cous cous con la stessa quantità di acqua bollente salata, coperchio, 5 minuti.", "Salta zucchine e peperoni a dadini in padella.", "Aggiungi i gamberi: 3 minuti bastano.", "Sgrana il cous cous con la forchetta e unisci tutto. Menta o prezzemolo."], 20, "I gamberi surgelati già sgusciati costano meno e sono pronti."],
+["Polpette di pollo al forno con patate dolci", {"pollo": 130, "albumi": 30, "pane": 20, "patdolci": 200, "spinaci": 150, "olio": 5}, ["Forno a 200°. Trita il pollo (o compra il macinato di petto).", "Impasta con albumi, pane sbriciolato, sale ed erbe. Forma 6-7 polpette.", "Teglia con carta forno: polpette e patate dolci a spicchi, 20-25 minuti.", "Spinaci saltati in padella con l'olio."], 35, "Raddoppia la dose: le polpette cotte si congelano benissimo."],
+["Burger di ceci e tonno nel panino", {"ceci": 130, "tonno": 60, "albumi": 30, "pane": 60, "insalata": 60, "pomodori": 80}, ["Schiaccia i ceci con la forchetta, unisci tonno e albumi, sale.", "Forma 2 burger e cuocili in padella antiaderente 4 minuti per lato.", "Nel panino con insalata e pomodoro."], 15, "Se lo porti al lavoro, tieni l'insalata a parte così il pane non si bagna."],
+["Orzotto ai funghi con tacchino", {"orzo": 60, "funghi": 200, "cipolla": 40, "tacchino": 120, "parmigiano": 10, "olio": 8}, ["Appassisci la cipolla con un po' d'acqua, aggiungi i funghi a fette.", "Unisci l'orzo e cuoci come un risotto, aggiungendo brodo vegetale caldo (25 minuti).", "A parte cuoci il tacchino a dadini e uniscilo alla fine.", "Mantecalo col parmigiano (è naturalmente senza lattosio)."], 35, "L'orzo regge bene la schiscetta: scaldalo con un goccio d'acqua."],
+["Pasta e lenticchie con bresaola", {"pasta": 55, "lenticchie": 150, "carote": 80, "cipolla": 30, "bresaola": 40, "olio": 8}, ["Soffriggi carota e cipolla tritate con un po' d'acqua (non olio caldo).", "Aggiungi le lenticchie e brodo, 10 minuti.", "Butta la pasta corta direttamente dentro e cuoci mescolando.", "Olio a crudo. Bresaola a parte."], 30, "Ancora più buona il giorno dopo."],
+["Insalata di riso, sgombro e verdure", {"riso": 55, "sgombro": 110, "piselli": 80, "carote": 60, "pomodori": 80, "olio": 4}, ["Lessa il riso e raffreddalo sotto l'acqua.", "Cuoci i piselli 5 minuti in acqua.", "Sgombro al forno o al naturale, a pezzetti.", "Unisci tutto con le verdure e un filo d'olio."], 25, "Lo sgombro ha omega-3 come il salmone ma costa molto meno."]],
 d:[
-['Merluzzo al forno con patate e broccoli',{merluzzo:200,patate:250,broccoli:250,olio:10},'Tutto in teglia, 200° per 20-25 minuti.'],
-['Salmone con spinaci',{salmone:120,spinaci:250,pane:60},'Salmone in padella senza grassi aggiunti, spinaci saltati.'],
-['Pollo con peperoni',{pollo:150,peperoni:250,pane:60,olio:10},'Straccetti di pollo e peperoni in padella.'],
-['Frittata di zucchine',{uova:165,zucchine:250,pane:50,insalata:100,olio:5},'3 uova. Al forno o in padella antiaderente.'],
-['Nasello al cartoccio con finocchi',{nasello:220,finocchi:250,patate:200,olio:10},'Cartoccio 15 minuti a 200°, finocchi gratinati.'],
-['Tacchino, broccoli e riso',{tacchino:150,broccoli:250,riso:50,olio:10},'Broccoli al vapore, tacchino alla piastra.'],
-['Zuppa di ceci e gamberi',{ceci:150,gamberi:150,carote:100,pane:40,olio:8},'Ceci e carote in poco brodo, gamberi negli ultimi 3 minuti, olio a crudo.']],
+["Merluzzo in crosta di erbe con patate e broccoli", {"merluzzo": 200, "pane": 20, "patate": 200, "broccoli": 200, "olio": 10}, ["Forno a 200°. Patate a spicchi in teglia per 15 minuti.", "Frulla il pane con prezzemolo e un cucchiaino d'olio: è la crosta.", "Metti il merluzzo in teglia con la crosta sopra, accanto alle patate e ai broccoli a cimette.", "Altri 15 minuti. Olio rimasto a crudo."], 35, "Il pesce bianco al forno è il più leggero per lo stomaco."],
+["Salmone al forno con zucca", {"salmone": 120, "zucca": 250, "segale": 40}, ["Forno a 200°. Zucca a cubetti in teglia con rosmarino, 15 minuti.", "Aggiungi il salmone e cuoci altri 12 minuti.", "Pane a parte."], 30, "Il salmone è già grasso: niente olio aggiunto."],
+["Involtini di tacchino e zucchine", {"tacchino": 140, "cotto": 20, "zucchine": 200, "riso": 40, "olio": 8}, ["Batti le fettine di tacchino, metti sopra mezza fetta di prosciutto cotto e una listarella di zucchina.", "Arrotola e chiudi con uno stecchino.", "Padella antiaderente con l'olio, 10 minuti girandoli, un goccio d'acqua se attaccano.", "Con le zucchine rimaste trifolate e il riso."], 25, "Ottimi anche freddi il giorno dopo."],
+["Pizza proteica di ceci", {"farceci": 70, "passata": 90, "mozzarella": 60, "funghi": 80, "rucola": 40}, ["Forno a 220°. Mescola farina di ceci, 100 ml d'acqua e un pizzico di sale: lascia riposare 10 minuti.", "Versa in teglia con carta forno, strato sottile, 10 minuti.", "Aggiungi passata, mozzarella e funghi a fette, altri 8 minuti.", "Rucola cruda sopra."], 30, "La pizza del venerdì sera, senza sensi di colpa."],
+["Polpo e patate", {"polpo": 250, "patate": 200, "olio": 10, "insalata": 100}, ["Cuoci il polpo in acqua bollente 40 minuti (o compralo già cotto).", "Lessa le patate a cubetti.", "Polpo a pezzi, patate, prezzemolo, olio a crudo, pochissimo limone.", "Insalata a parte."], 15, "Il polpo già cotto del banco frigo risparmia un'ora."],
+["Zucchine ripiene di tonno e ricotta", {"zucchine": 300, "tonno": 80, "ricotta": 80, "pane": 30, "parmigiano": 5}, ["Forno a 200°. Taglia le zucchine a metà e scavale.", "Mescola la polpa tritata con tonno, ricotta, pane sbriciolato e parmigiano.", "Riempi le zucchine e cuoci 25 minuti."], 35, "Si preparano prima e si infornano quando torni."],
+["Frittata al forno con zucchine", {"uova": 110, "albumi": 100, "zucchine": 250, "pane": 50}, ["Forno a 180°. Zucchine a rondelle sottili in teglia piccola con carta forno.", "Sbatti uova e albumi con sale ed erbe, versali sopra.", "20 minuti di forno. Pane a parte."], 30, "Al forno resta più leggera che in padella."],
+["Branzino al cartoccio con finocchi", {"branzino": 220, "finocchi": 200, "patate": 200, "olio": 10}, ["Forno a 200°. Patate a fette sottili in teglia, 10 minuti.", "Branzino su carta forno con finocchio a fette, erbe e mezzo cucchiaio d'olio. Chiudi a pacchetto.", "15 minuti di forno insieme alle patate. Olio rimasto a crudo."], 30, "Il cartoccio non sporca e non fa odore in casa."],
+["Polpette di manzo al sugo", {"manzo": 130, "albumi": 30, "pane": 50, "passata": 150, "broccoli": 200}, ["Impasta macinato, albumi, 20 g di pane sbriciolato, sale e prezzemolo. Forma piccole polpette.", "Cuocile direttamente nella passata, coperchio, 15 minuti a fuoco basso.", "Broccoli al vapore. Il resto del pane per la scarpetta."], 30, "Sugo cotto a lungo e senza soffritto: più delicato per la gastrite."],
+["Calamari in umido con piselli", {"calamari": 200, "piselli": 150, "passata": 100, "pane": 40, "olio": 8}, ["Calamari ad anelli in padella con l'olio, 2 minuti.", "Aggiungi passata e piselli, coperchio, 20 minuti a fuoco basso.", "Prezzemolo alla fine. Pane a parte."], 30, "Con i calamari surgelati già puliti è prontissimo."],
+["Vellutata di zucca con gamberi", {"zucca": 300, "patate": 100, "cipolla": 40, "gamberi": 150, "pane": 40, "olio": 8}, ["Zucca, patata e cipolla a pezzi in pentola, coperte d'acqua, 20 minuti.", "Frulla col minipimer fino a crema.", "Salta i gamberi 3 minuti in padella e mettili sopra. Olio a crudo, pane tostato."], 30, "Calda e leggera: perfetta le sere d'inverno."],
+["Burger di pollo e spinaci con patate dolci", {"pollo": 140, "spinaci": 100, "patdolci": 200, "olio": 8}, ["Forno a 200°: patate dolci a bastoncini, 25 minuti.", "Trita pollo e spinaci strizzati, sale, forma 2 burger.", "Padella antiaderente con l'olio, 5 minuti per lato."], 30, "Le patate dolci al forno sembrano patatine fritte, ma non lo sono."]],
 s:[
-['Mela e mandorle',{mela:200,mandorle:15},''],
-['Yogurt e frutti di bosco',{yogurt:170,bosco:100},''],
-['Banana e cioccolato fondente',{banana:120,ciocco:10},''],
-['Pane e bresaola',{pane:40,bresaola:40},''],
-['Arancia e parmigiano',{arancia:200,parmigiano:20},'']]
-};
+["Yogurt greco, fragole e cacao", {"yogurt": 150, "fragole": 120, "cacao": 4}, ["Mescola il cacao nello yogurt, fragole sopra."], 3, ""],
+["Mug cake proteica al cacao", {"albumi": 70, "avena": 20, "cacao": 6, "banana": 50}, ["In una tazza schiaccia la banana, aggiungi albumi, avena e cacao, mescola.", "Microonde 90 secondi a potenza piena. Si mangia tiepida."], 3, "Il dolce quando hai voglia di dolce."],
+["Gallette con prosciutto cotto", {"gallette": 20, "cotto": 45, "pomodori": 80}, ["Due gallette, prosciutto cotto sopra, pomodorini a parte."], 2, "Si porta in borsa."],
+["Hummus con carote e cetrioli", {"hummus": 50, "carote": 100, "cetrioli": 100}, ["Verdure a bastoncini da intingere nell'hummus."], 5, ""],
+["Frullato latte, banana e frutti di bosco", {"latte": 200, "banana": 80, "bosco": 60}, ["Tutto nel frullatore, 30 secondi."], 3, "Dopo la palestra puoi aggiungere 2 misurini di All Plant Protein."],
+["Mela al forno con yogurt e cannella", {"mela": 180, "yogurt": 100}, ["Mela a spicchi con cannella, 2 minuti al microonde o 15 al forno.", "Servila calda con lo yogurt freddo."], 5, ""],
+["Arancia e parmigiano", {"arancia": 200, "parmigiano": 20}, ["Arancia a spicchi, parmigiano a scaglie."], 2, ""],
+["Banana e cioccolato fondente", {"banana": 120, "ciocco": 10}, ["Un quadratino di fondente 70% con la banana."], 1, "Il cioccolato si mangia. Un quadratino, con calma."]]};
+const G={"broccoli": "verd", "zucchine": "verd", "spinaci": "verd", "pomodori": "verd", "insalata": "verd", "peperoni": "verd", "finocchi": "verd", "fagiolini": "verd", "carote": "verd", "mela": "frutta", "banana": "frutta", "bosco": "frutta", "arancia": "frutta", "merluzzo": "prot", "nasello": "prot", "salmone": "prot", "gamberi": "prot", "tonno": "prot", "pollo": "prot", "tacchino": "prot", "bresaola": "prot", "uova": "prot", "avena": "amido", "pane": "amido", "pasta": "amido", "riso": "amido", "farro": "amido", "patate": "amido", "ceci": "legumi", "lenticchie": "legumi", "olio": "grassi", "mandorle": "grassi", "parmigiano": "grassi", "ciocco": "dolce", "latte": "bev", "yogurt": "bev", "melanzane": "verd", "asparagi": "verd", "zucca": "verd", "funghi": "verd", "bietole": "verd", "cetrioli": "verd", "piselli": "verd", "carciofi": "verd", "barbabietole": "verd", "porri": "verd", "radicchio": "verd", "rucola": "verd", "cipolla": "verd", "passata": "verd", "mais": "amido", "pere": "frutta", "kiwi": "frutta", "fragole": "frutta", "pesche": "frutta", "uva": "frutta", "mandarini": "frutta", "albicocche": "frutta", "melone": "frutta", "branzino": "prot", "sogliola": "prot", "sgombro": "prot", "trota": "prot", "spada": "prot", "calamari": "prot", "polpo": "prot", "vitello": "prot", "manzo": "prot", "lonza": "prot", "albumi": "prot", "tofu": "prot", "cotto": "prot", "mozzarella": "prot", "ricotta": "prot", "cuscus": "amido", "quinoa": "amido", "orzo": "amido", "gallette": "amido", "segale": "amido", "patdolci": "amido", "bulgur": "amido", "polenta": "amido", "piadina": "amido", "farceci": "amido", "cannellini": "legumi", "fagrossi": "legumi", "borlotti": "legumi", "hummus": "legumi", "avocado": "grassi", "olive": "grassi", "semizucca": "grassi", "chia": "grassi", "girasole": "grassi", "noci": "grassi", "nocciole": "grassi", "miele": "dolce", "marmellata": "dolce", "cacao": "dolce", "soia": "bev"};
 const SLOT={c:'Colazione',p:'Pranzo',d:'Cena',s:'Spuntino'};
 const OFF={c:0,p:0,d:3,s:2};
 /* ---------- ALLENAMENTO (ginocchia: ampiezza senza dolore, niente salti) ---------- */
@@ -168,6 +246,8 @@ let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
 S.profile=Object.assign({},DEF.profile,S.profile);
 try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(typeof q.a==='string'&&q.a.startsWith('data:image/'))S.avatar=q.a;if(Array.isArray(q.l)&&q.l.length===7&&q.l.every(x=>typeof x==='string'&&x.startsWith('data:image/')))S.looks=q.l;if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});}localStorage.setItem(K,JSON.stringify(S));history.replaceState(null,'',location.pathname)}}catch(e){}
 if(!S.supps.length&&!S.suppSeed){S.suppSeed=1;S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa, a fine pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla, a fine pranzo',time:'13:00'}]}
+if(!S.repSeed){S.repSeed=1;S.rep=Object.assign({fagiolini:'',mandorle:'',noci:'',nocciole:''},S.rep||{})}
+for(const k in S.foods||{}){F[k]=S.foods[k].f;G[k]=S.foods[k].g}
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
 const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -188,10 +268,13 @@ function target(){if(!S.kcal){S.kcal=Math.max(FLOOR,Math.round(tdee()*0.85/10)*1
 function nut(items){const t=[0,0,0,0,0];for(const k in items){const f=F[k],g=items[k]/100;for(let i=0;i<5;i++)t[i]+=f[i+1]*g}return t}
 function dayIdx(d){return Math.round((new Date(d+'T12:00')-new Date('2026-01-05T12:00'))/864e5)}
 function pick(d,slot){const n=M[slot].length,sw=((S.log[d]||{}).sw||{})[slot]||0;return M[slot][(((dayIdx(d)+OFF[slot]+sw)%n)+n)%n]}
+const CONV={verd:0,frutta:0,bev:0,prot:2,amido:3,legumi:3,grassi:1,dolce:1};
+function conv(k,r,g){const m=G[k]===G[r]?CONV[G[k]]:1;if(!m)return g;const a=F[k][m],b=F[r][m];return Math.min(g*3,b>0?g*a/b:g*F[k][1]/Math.max(F[r][1],1))}
+function adapt(m){const o={},sub=[],R=S.rep||{};for(const k in m[1]){const r=R[k];if(r===undefined||(r&&!F[r])){o[k]=(o[k]||0)+m[1][k];continue}sub.push([k,r]);if(r)o[r]=(o[r]||0)+conv(k,r,m[1][k])}return [m[0],o,m[2],m[3],m[4],sub]}
 function plan(d){ // scala le grammature perché il totale del giorno coincida con l'obiettivo
- const raw={};let tot=0;for(const s in SLOT){raw[s]=pick(d,s);tot+=nut(raw[s][1])[0]}
+ const raw={};let tot=0;for(const s in SLOT){raw[s]=adapt(pick(d,s));tot+=nut(raw[s][1])[0]}
  const k=target()/tot,out={};
- for(const s in SLOT){const it={};for(const a in raw[s][1])it[a]=r5(raw[s][1][a]*k);out[s]={name:raw[s][0],items:it,how:raw[s][2],n:nut(it)}}
+ for(const s in SLOT){const it={};for(const a in raw[s][1])it[a]=r5(raw[s][1][a]*k);out[s]={name:raw[s][0],items:it,steps:raw[s][2],min:raw[s][3],tip:raw[s][4],subs:raw[s][5],n:nut(it)}}
  return out}
 function trainFor(d){const wd=new Date(d+'T12:00').getDay(),i=S.profile.trainDays.slice().sort().indexOf(wd);return i<0?null:(i%2?'B':'A')}
 /* ---------- REVISIONE SETTIMANALE ---------- */
@@ -225,7 +308,25 @@ function mealCard(d,s,m,open){const L=day(d),on=(L.meals||{})[s];
  return `<div class="card"><div class="row"><button class="chk ${on?'on':''}" onclick="tgMeal('${d}','${s}')" aria-label="Fatto">${on?'✓':''}</button>
  <div class="ic" style="background:${TINT[s][1]}">${TINT[s][0]}</div><div class="grow"><span class="pill">${SLOT[s]}</span> <span class="note">${Math.round(m.n[0])} kcal · ${Math.round(m.n[1])} g prot.</span><div class="${on?'done':''}"><b>${m.name}</b></div></div></div>
  <div class="row between" style="margin-top:10px"><span></span><button class="s" onclick="swap('${d}','${s}')">↻ Cambia piatto</button></div>
- <details ${open?'open':''}><summary class="note">Ingredienti e preparazione</summary><ul class="ing">${Object.keys(m.items).map(k=>`<li>${F[k][0]}: <b>${m.items[k]} g</b></li>`).join('')}</ul>${m.how?`<p class="note">${m.how}</p>`:''}</details></div>`}
+ ${m.subs.length?`<p class="note">🔁 ${m.subs.map(([a,b])=>b?esc(F[b][0])+' al posto di '+esc(F[a][0].toLowerCase()):'senza '+esc(F[a][0].toLowerCase())).join(' · ')}</p>`:''}
+ <details ${open?'open':''}><summary class="note">Ingredienti e ricetta${m.min?' · ⏱ '+m.min+' min':''}</summary><ul class="ing">${Object.keys(m.items).map(k=>`<li>${esc(F[k][0])}: <b>${m.items[k]} g</b> <button class="xs" onclick="alt('${k}')">cambia</button></li>`).join('')}</ul>${m.steps&&m.steps.length?`<ol class="ing">${m.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${m.tip?`<p class="note">💡 ${m.tip}</p>`:''}</details></div>`}
+const nrm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+window.closeSh=()=>{const e=$('sh');e&&e.remove()};
+window.alt=k=>{closeSh();const R=S.rep||{},o=Object.keys(F).filter(x=>x!==k&&G[x]===G[k]&&R[x]===undefined).sort((a,b)=>(a==='avena'&&k!=='gallette'&&k!=='pane')-(b==='avena'&&k!=='gallette'&&k!=='pane')).slice(0,6);
+ const d=document.createElement('div');d.id='sh';d.className='sheet';d.onclick=e=>{if(e.target===d)closeSh()};
+ d.innerHTML=`<div class="sbox"><h2>Al posto di: ${esc(F[k][0])}</h2><p class="note">Scegli tu. Lo cambio in tutti i pasti, con le grammature giuste.</p><div class="g6">${o.map(x=>`<button onclick="setRep('${k}','${x}')">${esc(F[x][0])}</button>`).join('')}</div>
+ <label>Oppure scrivi quello che vuoi</label><input id="sq" placeholder="es. cavolo nero, ricotta, pane di farro…" oninput="altQ('${k}')"><div id="sr"></div>
+ <div class="row" style="margin-top:12px"><button onclick="setRep('${k}','')">Toglilo e basta</button><button class="grow" onclick="closeSh()">Annulla</button></div></div>`;document.body.appendChild(d)};
+window.altQ=k=>{const q=nrm($('sq').value.trim()),R=S.rep||{};let h='';if(q.length>=2){const f=Object.keys(F).filter(x=>x!==k&&R[x]!==''&&nrm(F[x][0]).includes(q)).slice(0,6);
+ if(f.length)h=`<div class="g6">${f.map(x=>`<button onclick="setRep('${k}','${x}')">${esc(F[x][0])}</button>`).join('')}</div>`;
+ else if(q.length>=3)h=`<div class="card"><b>Non lo conosco ancora: lo aggiungo io.</b><p class="note">Copia i valori dall'etichetta, quelli "per 100 g".</p><div class="grid2"><div><label>Calorie (kcal)</label><input id="uk" type="text" inputmode="decimal"></div><div><label>Proteine (g)</label><input id="up" type="text" inputmode="decimal"></div><div><label>Carboidrati (g)</label><input id="uc" type="text" inputmode="decimal"></div><div><label>Grassi (g)</label><input id="uf" type="text" inputmode="decimal"></div></div><button class="p" style="margin-top:10px;width:100%" onclick="addFood('${k}')">Aggiungi e usa</button></div>`}
+ $('sr').innerHTML=h};
+window.addFood=k=>{const n=$('sq').value.trim(),v=['uk','up','uc','uf'].map(i=>parseFloat(($(i).value||'').replace(',','.')));
+ if(!(v[0]>0&&v[0]<=900)||v.slice(1).some(x=>!(x>=0&&x<=100))){alert('Controlla i numeri: calorie tra 1 e 900, gli altri tra 0 e 100.');return}
+ const key='u'+Date.now().toString(36);F[key]=[n.charAt(0).toUpperCase()+n.slice(1),v[0],v[1],v[2],v[3],0,'Etichetta',F[k][7]||'Altro','etichetta'];G[key]=G[k];S.foods=S.foods||{};S.foods[key]={f:F[key],g:G[key]};setRep(k,key)};
+window.setRep=(k,r)=>{S.rep=S.rep||{};if(r)delete S.rep[r];S.rep[k]=r;for(const x in S.rep)if(S.rep[x]===k)S.rep[x]=r;closeSh();save();render()};
+window.unRep=k=>{delete S.rep[k];save();render()};
+window.useR=(s,i)=>{const L=day(TODAY);L.sw=L.sw||{};L.sw[s]=i-dayIdx(TODAY)-OFF[s];save();show('oggi')};
 window.tgMeal=(d,s)=>{const L=day(d);L.meals=L.meals||{};L.meals[s]=!L.meals[s];save();render()};
 window.swap=(d,s)=>{const L=day(d);L.sw=L.sw||{};L.sw[s]=(L.sw[s]||0)+1;save();render()};
 function scale(key,lab,lo,hi){const v=day(cur)[key];return `<label>${lab} <span class="note">(1 = ${lo}, 5 = ${hi})</span></label><div class="row scale">${[1,2,3,4,5].map(i=>`<button class="${v===i?'on':''}" onclick="setV('${key}',${i})">${i}</button>`).join('')}</div>`}
@@ -324,8 +425,9 @@ V.pasti=()=>{const ps=S.profile.persons;let h=`<div class="card"><div class="row
  <div class="row"><button class="p grow" onclick="copyList(this,0)">Copia la lista</button><button class="grow" onclick="copyList(this,1)">Con le quantità</button></div>
  <div class="shops">${SHOPS.map(x=>`<a class="btn" href="${x[1]}" target="_blank" rel="noopener"><b>${x[0]}</b><span>${x[2]}</span></a>`).join('')}</div>
  <p class="note">Ogni sito ti dice subito se consegna al tuo indirizzo. Se un prodotto manca, prendi il più simile.</p></div><h2 style="margin-top:16px">Menu della settimana</h2><p class="note">Con "Cambia" sostituisci un piatto con uno equivalente: le grammature si ricalcolano da sole.</p>`;
+ h+=`<details class="card"><summary><b>📖 Ricettario · ${Object.values(M).reduce((a,l)=>a+l.length,0)} ricette fit</b></summary><p class="note">Tutte pensate per te: senza lattosio, leggere per lo stomaco, poco grasso per pasto. Con "Oggi" la metti nel piano di oggi e le grammature si adattano.</p>${Object.keys(SLOT).map(s=>`<h3>${SLOT[s]}</h3>`+M[s].map((r,i)=>{const a=adapt(r),n=nut(a[1]);return `<details class="rc"><summary><b>${r[0]}</b> <span class="note">· ${r[3]} min · ${Math.round(n[1])} g prot.</span></summary><ul class="ing">${Object.keys(a[1]).map(k=>`<li>${esc(F[k][0])}: ${Math.round(a[1][k])} g</li>`).join('')}</ul><ol class="ing">${r[2].map(x=>`<li>${x}</li>`).join('')}</ol>${r[4]?`<p class="note">💡 ${r[4]}</p>`:''}<button class="s" onclick="useR('${s}',${i})">Mettila oggi</button></details>`}).join('')).join('')}</details>`;
  for(let i=0;i<7;i++){const d=addD(TODAY,i),P=plan(d);h+=`<details class="card" ${i?'':'open'}><summary>${new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'short'})}</summary>${Object.keys(SLOT).map(s=>mealCard(d,s,P[s])).join('')}</details>`}
- h+=`<details class="card"><summary>Tabella alimenti e fonti</summary><p class="note">Valori per 100 g, alimento crudo salvo indicato. Fonte: USDA FoodData Central (SR Legacy); il numero è il codice FDC per ritrovare la scheda su fdc.nal.usda.gov. Latte e yogurt senza lattosio: stessi valori del prodotto normale. Bresaola: voce USDA "Beef, cured, dried". Nasello: "Fish, whiting". Farro: "Spelt, uncooked". Se un prodotto confezionato ha un'etichetta diversa, vale l'etichetta.</p><table><tr><th>Alimento</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th>Fibra</th><th>FDC</th></tr>${Object.values(F).map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td><td>${f[8]}</td></tr>`).join('')}</table></details>`;return h};
+ h+=`<details class="card"><summary>Tabella alimenti e fonti</summary><p class="note">Valori per 100 g, alimento crudo salvo indicato. Fonte: USDA FoodData Central (SR Legacy); il numero è il codice FDC per ritrovare la scheda su fdc.nal.usda.gov. Latte, yogurt, mozzarella e ricotta senza lattosio: stessi valori del prodotto normale. Gli alimenti aggiunti da te usano i valori dell'etichetta. Bresaola: voce USDA "Beef, cured, dried". Nasello: "Fish, whiting". Farro: "Spelt, uncooked". Se un prodotto confezionato ha un'etichetta diversa, vale l'etichetta.</p><table><tr><th>Alimento</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th>Fibra</th><th>FDC</th></tr>${Object.values(F).map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td><td>${f[8]}</td></tr>`).join('')}</table></details>`;return h};
 window.setSet=(i,j,f,v)=>{const L=day(cur);L.tr=L.tr||{};const a=L.tr[i]=L.tr[i]||[];a[j]=a[j]||['',''];a[j][f]=v;save()};
 function prevSets(wk,i){const ks=Object.keys(S.log).filter(k=>k<cur&&S.log[k].tr&&trainFor(k)===wk).sort();return ks.length?(S.log[ks[ks.length-1]].tr[i]||[]):[]}
 V.allen=()=>{let wk=trainFor(cur);const L=day(cur);const forced=L.trForce;if(forced)wk=forced;
@@ -374,6 +476,7 @@ V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori<
  <div class="card"><h2>Profilo</h2><div class="grid2"><div><label>Data di nascita</label><input type="date" value="${p.birth}" onchange="setP('birth',this.value)"></div><div><label>Altezza (cm)</label><input inputmode="numeric" value="${p.height}" onchange="setP('height',this.value)"></div><div><label>Peso iniziale (kg)</label><input inputmode="decimal" value="${p.startWeight}" onchange="setP('startWeight',this.value)"></div><div><label>Peso obiettivo (kg)</label><input inputmode="decimal" value="${p.goalWeight}" onchange="setP('goalWeight',this.value)"></div></div>
  <label>Data delle ultime analisi del sangue</label><input type="date" value="${p.blood}" onchange="setP('blood',this.value)">${p.blood?'':'<p class="note warn">Analisi ancora da fare: portale al medico prima di cambiare integratori.</p>'}
  <p class="note">Piano impostato su: senza lattosio, pasti con grassi distribuiti (senza cistifellea), cotture leggere (gastrite), niente cavoletti di Bruxelles, cavolfiore, coniglio, selvaggina.</p></div>
+ ${Object.keys(S.rep||{}).length?`<div class="card"><h2>Cibi che hai cambiato</h2><p class="note">Per cambiarne un altro tocca "cambia" accanto a un ingrediente, in qualsiasi pasto.</p>${Object.keys(S.rep).filter(k=>F[k]).map(k=>`<div class="row between" style="margin:8px 0"><span>${esc(F[k][0])} → <b>${S.rep[k]&&F[S.rep[k]]?esc(F[S.rep[k]][0]):'non lo vuoi'}</b></span><button class="s" onclick="unRep('${k}')">Ripristina</button></div>`).join('')}</div>`:''}
  <div class="card"><h2>Stomaco e digestione</h2><ul class="ing"><li>Ogni pasto del piano resta sotto circa 25 g di grassi: senza cistifellea i grassi vanno distribuiti, non concentrati.</li><li>Cotture: forno, vapore, piastra, padella antiaderente. Olio a crudo, niente fritti.</li><li>Tre pasti e uno spuntino a orari regolari: lo stomaco vuoto a lungo peggiora la gastrite.</li><li>Pomodoro, arancia e peperoni danno fastidio? Usa "Cambia" e segna lo stomaco ogni sera: la revisione settimanale ne tiene conto.</li><li>Integratori sempre a stomaco pieno.</li></ul></div>
  <div class="card"><h2>Caffè, dolci, alcol, ristorante</h2><ul class="ing"><li>Caffè: meglio dopo aver mangiato qualcosa, non a stomaco vuoto.</li><li>Dolce: uno spuntino del piano contiene già cioccolato fondente; un dolce fuori piano a settimana non rovina niente.</li><li>Alcol: irrita la gastrite e pesa sulle calorie. Se bevi, un bicchiere con il pasto.</li><li>Ristorante: pesce o carne alla griglia, verdura, un solo tra pane, pasta e dolce. Il giorno dopo si riparte dal piano, senza compensare.</li></ul></div>
  <div class="card"><h2>I miei dati</h2><p class="note">Tutto resta solo su questo telefono. Fai un backup ogni tanto.</p><div class="row"><button onclick="exportD()">Esporta backup</button><label class="btn" style="margin:0;color:var(--tx);font-size:16px">Importa<input type="file" accept="application/json" hidden onchange="importD(this.files[0])"></label></div></div>
