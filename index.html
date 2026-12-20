@@ -53,6 +53,8 @@ details summary{cursor:pointer;font-weight:600}
 .say{font-size:15px;font-weight:600;margin:14px 0 0}
 .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.07);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
 .ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.tm{display:flex;align-items:center;gap:10px;margin:22px 4px 0}.tm b{background:var(--grad);color:#fff;border-radius:99px;padding:3px 11px;font-size:13px}.tm span{font-weight:750;font-size:17px}.tm+.card{margin-top:8px}
+.amw{border-color:#4a2c3a;background:linear-gradient(135deg,#221a24,#17191f)}.tip{margin:4px 6px}
 .datebar b{text-transform:capitalize}.datebar button{border-radius:50%;width:40px;height:40px;padding:0}
 </style>
 </head>
@@ -161,6 +163,8 @@ const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDa
  kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
 S.profile=Object.assign({},DEF.profile,S.profile);
+try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});localStorage.setItem(K,JSON.stringify(S))}history.replaceState(null,'',location.pathname)}}catch(e){}
+if(!S.supps.length&&!S.suppSeed){S.suppSeed=1;S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa, a fine pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla, a fine pranzo',time:'13:00'}]}
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
 const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -240,15 +244,26 @@ V.oggi=()=>{const L=day(cur),P=plan(cur),tr=trainFor(cur),tot=[0,0,0,0,0];for(co
  return `<div class="row between datebar"><button onclick="go(-1)">‹</button><b>${cur===TODAY?'Oggi':''} ${new Date(cur+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b><button onclick="go(1)">›</button></div>
  ${due&&cur===TODAY?`<div class="card" style="border-color:var(--g)"><b>È il momento della revisione settimanale</b><p class="note">Controllo i tuoi dati e, se serve, aggiusto il piano.</p><button class="p" onclick="show('misure')">Vai alla revisione</button></div>`:''}
  ${hero(L,P,tot)}
- ${tot[1]<100?`<div class="card"><b>Oggi il menu ha ${Math.round(tot[1])} g di proteine</b><p class="note">Aggiungi 2 misurini (20 g) di Nutrilite All Plant Protein nello yogurt, nel latte o in acqua: +16 g di proteine, 80 kcal.</p><div class="row"><button class="chk ${L.pp?'on':''}" onclick="setV('pp',${L.pp?0:1})">${L.pp?'✓':''}</button><span>Presa</span></div></div>`:''}
- <div class="card"><h2>Mattina</h2><label>Peso a digiuno (kg)</label><input inputmode="decimal" value="${L.w||''}" placeholder="es. 79,4" onchange="setW(this.value)">
- <p class="note">${a?'Media degli ultimi 7 giorni: <b>'+a.toFixed(1)+' kg</b>. Conta la media, non il numero di oggi.':'Il singolo giorno oscilla anche di 1 kg: guarderemo solo la media settimanale.'}</p></div>
- ${Object.keys(SLOT).map(s=>mealCard(cur,s,P[s])).join('')}
- <div class="card"><div class="row between"><h2>Acqua</h2><span><b>${L.water||0}</b> / 8 bicchieri</span></div><div class="row"><button onclick="water(-1)">−</button><button class="p grow" onclick="water(1)">+ 1 bicchiere</button></div></div>
- <div class="card"><h2>Allenamento</h2>${tr?`<div class="row"><div class="grow"><b>${W[tr][0]}</b><div class="note">${W[tr][1].length} esercizi + cardio · circa 60 min</div></div><button class="p" onclick="show('allen')">${L.trDone?'Fatto ✓':'Apri'}</button></div>`:`<p class="note">Oggi niente palestra. Una camminata di 30-45 minuti vale tantissimo.</p><div class="row"><button class="chk ${L.walk?'on':''}" onclick="setV('walk',${L.walk?0:1})">${L.walk?'✓':''}</button><span>Camminata fatta</span></div>`}</div>
- <div class="card"><h2>Integratori</h2>${S.supps.length?S.supps.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="row" style="margin:6px 0"><button class="chk ${(L.supp||{})[x.id]?'on':''}" onclick="tgSupp('${x.id}')">${(L.supp||{})[x.id]?'✓':''}</button><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.time)} · ${esc(x.dose)}</div></div></div>`).join(''):`<p class="note">Non hai ancora inserito i tuoi prodotti.</p><button onclick="show('altro')">Aggiungi integratori</button>`}</div>
- <div class="card"><h2>Come stai oggi</h2>${scale('en','Energia','scarica','piena')}${scale('sl','Sonno','pessimo','ottimo')}${scale('fa','Fame','nessuna','fortissima')}${scale('st','Stress','calma','altissimo')}${scale('sto','Stomaco','benissimo','molto male')}
- <div class="row" style="margin-top:12px"><button class="chk ${L.per?'on':''}" onclick="tgPer()">${L.per?'✓':''}</button><span>Oggi è iniziato il ciclo</span></div></div>`};
+  ${T('07:30','Sveglia e peso')}
+  <div class="card"><label style="margin-top:0">Peso a digiuno, dopo il bagno (kg)</label><input inputmode="decimal" value="${L.w||''}" placeholder="es. 79,4" onchange="setW(this.value)">
+  <p class="note">${a?'Media degli ultimi 7 giorni: <b>'+a.toFixed(1)+' kg</b>. Conta la media, non il numero di oggi.':'Il singolo giorno oscilla anche di 1 kg: guarderemo solo la media settimanale.'} Poi un bicchiere d'acqua.</p></div>
+  ${T('08:00','Colazione')}${mealCard(cur,'c',P.c)}
+  ${tot[1]<100?`<div class="card amw"><div class="row"><button class="chk ${L.pp?'on':''}" onclick="setV('pp',${L.pp?0:1})">${L.pp?'✓':''}</button><div class="grow"><span class="pill">Amway</span><div><b>All Plant Protein · 2 misurini (20 g)</b></div><div class="note">Oggi il menu ha ${Math.round(tot[1])} g di proteine: mescolali nello yogurt o nel latte della colazione. +16 g di proteine.</div></div></div></div>`:''}
+  <p class="note tip">☕ Il caffè dopo aver mangiato, mai a stomaco vuoto.</p>
+  ${T('10:30','Acqua')}
+  <div class="card"><div class="row between"><b>${L.water||0} / 8 bicchieri</b><div class="row"><button onclick="water(-1)">−</button><button class="p" onclick="water(1)">+ 1 bicchiere</button></div></div></div>
+  ${T('13:00','Pranzo')}${mealCard(cur,'p',P.p)}
+  ${S.supps.length?`<div class="card amw"><span class="pill">Amway · a fine pranzo</span>${S.supps.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="row" style="margin-top:10px"><button class="chk ${(L.supp||{})[x.id]?'on':''}" onclick="tgSupp('${x.id}')">${(L.supp||{})[x.id]?'✓':''}</button><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.dose)}</div></div></div>`).join('')}<p class="note">Sempre a stomaco pieno: si assorbono meglio e non irritano.</p></div>`:''}
+  ${T('16:30','Spuntino')}${mealCard(cur,'s',P.s)}
+  ${T('18:30',tr?'Palestra':'Movimento')}
+  <div class="card">${tr?`<div class="row"><div class="ic" style="background:rgba(255,106,77,.16)">🏋️</div><div class="grow"><b>${W[tr][0]}</b><div class="note">${W[tr][1].length} esercizi + cardio · circa 60 min</div></div><button class="p" onclick="show('allen')">${L.trDone?'Fatto ✓':'Inizia'}</button></div>`:`<div class="row"><button class="chk ${L.walk?'on':''}" onclick="setV('walk',${L.walk?0:1})">${L.walk?'✓':''}</button><div class="grow"><b>Camminata 30-45 minuti</b><div class="note">Oggi niente palestra. Passo svelto, anche divisa in due.</div></div></div>`}</div>
+  ${T('20:00','Cena')}${mealCard(cur,'d',P.d)}
+  <p class="note tip">🌙 Finisci di cenare 2-3 ore prima di andare a letto: lo stomaco ringrazia.</p>
+  ${T('21:30','Come è andata')}
+  <div class="card">${scale('en','Energia','scarica','piena')}${scale('sl','Sonno','pessimo','ottimo')}${scale('fa','Fame','nessuna','fortissima')}${scale('st','Stress','calma','altissimo')}${scale('sto','Stomaco','benissimo','molto male')}
+  <div class="row" style="margin-top:12px"><button class="chk ${L.per?'on':''}" onclick="tgPer()">${L.per?'✓':''}</button><span>Oggi è iniziato il ciclo</span></div></div>
+  ${T('23:00','A letto')}<p class="note tip">😴 Otto ore di sonno: è lì che il corpo recupera e la fame del giorno dopo si calma.</p>`};
+const T=(h,t)=>`<div class="tm"><b>${h}</b><span>${t}</span></div>`;
 V.pasti=()=>{const ps=S.profile.persons;let h=`<div class="card"><div class="row between"><h2>Lista della spesa · 7 giorni</h2><select style="width:auto" onchange="S.profile.persons=+this.value;save();render()"><option value="1" ${ps==1?'selected':''}>1 persona</option><option value="2" ${ps==2?'selected':''}>2 persone</option></select></div>`;
  const tot={};for(let i=0;i<7;i++){const P=plan(addD(TODAY,i));for(const s in P)for(const k in P[s].items)tot[k]=(tot[k]||0)+P[s].items[k]*ps}
  const cats={};for(const k in tot)(cats[F[k][7]]=cats[F[k][7]]||[]).push(k);
@@ -293,7 +308,7 @@ V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori<
  <details><summary class="note">Cosa non ti serve, e perché</summary><ul class="ing"><li><b>Double X</b>: l'etichetta lo sconsiglia con alterazioni della funzione biliare. Per te no.</li><li><b>Daily</b>: contiene 10 mg di ferro, che può irritare la gastrite. Si decide solo dopo le analisi.</li><li><b>Balance Within Probiotics</b> e <b>bodykey Frappé</b>: contengono latte; il Frappé ha anche molto zucchero.</li><li><b>bodykey Tisana</b>: mate, tè verde e liquirizia, non adatta alla gastrite.</li><li><b>CLA 500</b>: effetto sul peso minimo e disturbi digestivi possibili.</li><li><b>Appetite Controller</b> e <b>Fibre Powder</b>: il menu arriva già a 22-40 g di fibra al giorno.</li><li><b>Cal Mag D Plus</b>: la vitamina D la prendi già; calcio e magnesio si valutano con le analisi.</li></ul><p class="note">Nessun integratore fa dimagrire: il lavoro lo fanno menu, palestra e costanza.</p></details>
  ${S.supps.map(x=>`<div class="row" style="margin:6px 0"><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.time)} · ${esc(x.dose)}</div></div><button class="s" onclick="delSupp('${x.id}')">Elimina</button></div>`).join('')}
  <label>Nome del prodotto</label><input id="sn"><div class="grid2"><div><label>Dose</label><input id="sd" placeholder="es. 1 compressa"></div><div><label>Orario</label><input id="st" type="time" value="08:00"></div></div><p><button class="p" onclick="addSupp()">Aggiungi</button></p></div>
- <div class="card"><h2>Promemoria</h2><p class="note">07:30 peso · 13:00 pranzo · 18:00 allenamento (giorni di palestra) · 21:30 come stai · integratori al loro orario. Funzionano quando l'app è aperta o in background recente.</p><button onclick="askNotif()">${('Notification' in window)&&Notification.permission==='granted'?'Promemoria attivi ✓':'Attiva promemoria'}</button></div>
+ <div class="card"><h2>Promemoria</h2><p class="note">Peso, pasti, integratori, palestra e riepilogo serale agli orari della tua giornata. Funzionano quando l'app è aperta o in background recente.</p><button onclick="askNotif()">${('Notification' in window)&&Notification.permission==='granted'?'Promemoria attivi ✓':'Attiva promemoria'}</button></div>
  <div class="card"><h2>Profilo</h2><div class="grid2"><div><label>Data di nascita</label><input type="date" value="${p.birth}" onchange="setP('birth',this.value)"></div><div><label>Altezza (cm)</label><input inputmode="numeric" value="${p.height}" onchange="setP('height',this.value)"></div><div><label>Peso iniziale (kg)</label><input inputmode="decimal" value="${p.startWeight}" onchange="setP('startWeight',this.value)"></div><div><label>Peso obiettivo (kg)</label><input inputmode="decimal" value="${p.goalWeight}" onchange="setP('goalWeight',this.value)"></div></div>
  <label>Data delle ultime analisi del sangue</label><input type="date" value="${p.blood}" onchange="setP('blood',this.value)">${p.blood?'':'<p class="note warn">Analisi ancora da fare: portale al medico prima di cambiare integratori.</p>'}
  <p class="note">Piano impostato su: senza lattosio, pasti con grassi distribuiti (senza cistifellea), cotture leggere (gastrite), niente cavoletti di Bruxelles, cavolfiore, coniglio, selvaggina.</p></div>
@@ -311,8 +326,8 @@ function render(){if(!S.profile.height){$('ttl').textContent='Il mio piano';$('s
  $('app').innerHTML=V[tab]();$('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="show('${t[0]}')"><svg viewBox="0 0 24 24">${t[1]}</svg>${t[2]}</button>`).join('');window.scrollTo(0,y)}
 /* ---------- PROMEMORIA ---------- */
 function schedule(){if(!('Notification' in window)||Notification.permission!=='granted')return;
- const L=[['07:30','Buongiorno! Peso a digiuno e via.'],['13:00','Pranzo: apri l\'app per vedere cosa c\'è oggi.'],['21:30','Due tocchi: energia, sonno, fame, stress.']];
- if(trainFor(TODAY))L.push(['18:00','Oggi palestra: '+W[trainFor(TODAY)][0]]);S.supps.forEach(x=>L.push([x.time,'Integratore: '+x.name+(x.dose?' ('+x.dose+')':'')]));
+ const L=[['07:30','Buongiorno'+(S.profile.name?' '+S.profile.name:'')+'! Peso a digiuno e via.'],['08:00','Colazione: guarda cosa c\'è oggi.'],['13:00','Pranzo, e a fine pasto Vitamina D e Omega-3.'],['16:30','Spuntino e un bicchiere d\'acqua.'],['20:00','Cena: è già tutto pesato nell\'app.'],['21:30','Due tocchi: energia, sonno, fame, stress.']];
+ if(trainFor(TODAY))L.push(['18:30','Oggi palestra: '+W[trainFor(TODAY)][0]]);
  const now=new Date();L.forEach(([t,m])=>{const[h,mi]=t.split(':'),d=new Date();d.setHours(+h,+mi,0,0);const ms=d-now;if(ms>0)setTimeout(()=>{navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Il mio piano',{body:m,icon:'icon-192.png'})):new Notification('Il mio piano',{body:m})},ms)})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 render();schedule();
