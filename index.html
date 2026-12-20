@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Il mio piano</title>
+<style>
+:root{--bg:#0d0e12;--card:#17191f;--card2:#1f222a;--tx:#f4f5f7;--mu:#8e94a3;--ln:#262a33;--a:#ff6a4d;--a2:#ff3d81;--g:#ff6a4d;--g2:rgba(255,106,77,.14);--ok:#3ddc97;--warn:#ffb454;--grad:linear-gradient(135deg,#ff7a4d,#ff3d81)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font:16px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:110px}
+header{padding:22px 20px 4px;max-width:640px;margin:auto}
+h1{font-size:28px;margin:0;font-weight:800;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 10px;font-weight:750;letter-spacing:-.2px}h3{font-size:15px;margin:14px 0 4px}
+.sub{color:var(--mu);font-size:14px;margin-top:2px}
+main{padding:6px 14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:16px;margin:12px 0}
+details.card>summary{font-weight:700;text-transform:capitalize}
+.row{display:flex;align-items:center;gap:12px}.row>.grow{flex:1;min-width:0}.between{justify-content:space-between}
+button,.btn{font:inherit;border:1px solid var(--ln);background:var(--card2);color:var(--tx);border-radius:14px;padding:10px 14px;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.96)}
+button.p{background:var(--grad);border:0;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(255,80,100,.28)}
+button.p:disabled{opacity:.5;box-shadow:none}
+button.s{padding:6px 11px;font-size:13px;border-radius:99px}
+input,select{font:inherit;padding:11px;border:1px solid var(--ln);border-radius:14px;background:var(--card2);color:var(--tx);width:100%;color-scheme:dark}
+input:focus,select:focus{outline:2px solid var(--a);outline-offset:1px}
+label{font-size:13px;color:var(--mu);display:block;margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:616px;margin:auto;background:rgba(28,30,38,.92);backdrop-filter:blur(14px);border:1px solid var(--ln);border-radius:26px;display:flex;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+nav button{flex:1;border:0;border-radius:20px;background:none;padding:8px 2px 7px;font-size:11px;color:var(--mu);font-weight:600}
+nav button svg{display:block;width:22px;height:22px;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:var(--grad)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid #3a3f4b;background:none;padding:0;flex:none;color:#0d0e12;font-size:16px;font-weight:800;line-height:1}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.pill{display:inline-block;background:var(--g2);color:var(--a);border-radius:99px;padding:2px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.mac{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;margin-top:8px}
+.mac b{display:block;font-size:17px}.mac span{font-size:11px;color:var(--mu)}
+ul.ing{margin:8px 0 0;padding-left:18px;font-size:14px;color:#b9bdc9}ul.ing b{color:var(--tx)}
+.scale button{width:44px;height:44px;padding:0;border-radius:50%;font-weight:700}.scale button.on{background:var(--grad);color:#fff;border-color:transparent}
+.note{font-size:13px;color:var(--mu)}.warn{color:var(--warn)}
+.done{opacity:.45;text-decoration:line-through}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu);font-weight:600;font-size:12px}
+td input{padding:8px;text-align:center}
+svg{width:100%;height:auto;display:block}
+details summary{cursor:pointer;font-weight:600}
+.hero{background:radial-gradient(120% 140% at 0% 0%,#3a1d2e 0%,#1a1b24 55%,#17191f 100%);border:1px solid #3a2a38;border-radius:28px;padding:20px;margin:12px 0}
+.hero .ring{width:132px;flex:none;position:relative}.hero .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero .ring b{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}.hero .ring span{font-size:11px;color:var(--mu)}
+.bar{height:7px;background:#2a2d37;border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;border-radius:9px}
+.bl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}.bl b{color:var(--tx)}
+.say{font-size:15px;font-weight:600;margin:14px 0 0}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.07);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
+.ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.datebar b{text-transform:capitalize}.datebar button{border-radius:50%;width:40px;height:40px;padding:0}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><div class="sub" id="sub"></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+'use strict';
+/* ---------- ALIMENTI: valori per 100 g di parte edibile, crudo salvo indicato.
+   [kcal, proteine, carboidrati, grassi, fibra, fonte, reparto, codice FDC]
+   Fonte unica: USDA FoodData Central, SR Legacy (aprile 2018), valori letti dal file ufficiale. ---------- */
+const F={
+avena:['Fiocchi d\'avena',379,13.2,67.7,6.5,10.1,'USDA','Dispensa',173904],
+latte:['Latte parz. scremato senza lattosio',50,3.3,4.8,2,0,'USDA','Frigo',171267],
+yogurt:['Yogurt greco 0% senza lattosio',59,10.2,3.6,0.4,0,'USDA','Frigo',170894],
+uova:['Uova (1 = ~55 g)',143,12.6,0.7,9.5,0,'USDA','Frigo',171287],
+pane:['Pane integrale',252,12.4,42.7,3.5,6,'USDA','Dispensa',172688],
+pasta:['Pasta integrale (secca)',352,13.9,73.4,2.9,9.2,'USDA','Dispensa',169738],
+riso:['Riso basmati (secco)',365,7.1,80,0.7,1.3,'USDA','Dispensa',169756],
+farro:['Farro (secco)',338,14.6,70.2,2.4,10.7,'USDA','Dispensa',169745],
+patate:['Patate',77,2,17.5,0.1,2.1,'USDA','Verdura',170026],
+merluzzo:['Merluzzo',82,17.8,0,0.7,0,'USDA','Pesce e carne',171955],
+nasello:['Nasello',90,18.3,0,1.3,0,'USDA','Pesce e carne',173713],
+salmone:['Salmone',208,20.4,0,13.4,0,'USDA','Pesce e carne',175167],
+gamberi:['Gamberi sgusciati',85,20.1,0,0.5,0,'USDA','Pesce e carne',175179],
+tonno:['Tonno al naturale (sgocciolato)',86,19.4,0,1,0,'USDA','Dispensa',173709],
+pollo:['Petto di pollo',120,22.5,0,2.6,0,'USDA','Pesce e carne',171077],
+tacchino:['Fesa di tacchino',114,23.7,0.1,1.5,0,'USDA','Pesce e carne',171098],
+bresaola:['Bresaola',153,31.1,2.8,1.9,0,'USDA','Frigo',170604],
+ceci:['Ceci in scatola (sgocciolati)',139,7,22.5,2.8,6.4,'USDA','Dispensa',173800],
+lenticchie:['Lenticchie cotte',116,9,20.1,0.4,7.9,'USDA','Dispensa',172421],
+broccoli:['Broccoli',34,2.8,6.6,0.4,2.6,'USDA','Verdura',170379],
+zucchine:['Zucchine',17,1.2,3.1,0.3,1,'USDA','Verdura',169291],
+spinaci:['Spinaci',23,2.9,3.6,0.4,2.2,'USDA','Verdura',168462],
+pomodori:['Pomodori',18,0.9,3.9,0.2,1.2,'USDA','Verdura',170457],
+insalata:['Insalata mista',15,1.4,2.9,0.1,1.3,'USDA','Verdura',169249],
+peperoni:['Peperoni',26,1,6,0.3,2.1,'USDA','Verdura',170108],
+finocchi:['Finocchi',31,1.2,7.3,0.2,3.1,'USDA','Verdura',169385],
+fagiolini:['Fagiolini',31,1.8,7,0.2,2.7,'USDA','Verdura',169961],
+carote:['Carote',41,0.9,9.6,0.2,2.8,'USDA','Verdura',170393],
+olio:['Olio extravergine d\'oliva',884,0,0,100,0,'USDA','Dispensa',171413],
+mela:['Mela',52,0.3,13.8,0.2,2.4,'USDA','Frutta',171688],
+banana:['Banana',89,1.1,22.8,0.3,2.6,'USDA','Frutta',173944],
+bosco:['Frutti di bosco',57,0.7,14.5,0.3,2.4,'USDA','Frutta',171711],
+arancia:['Arancia',47,0.9,11.8,0.1,2.4,'USDA','Frutta',169097],
+mandorle:['Mandorle',579,21.1,21.6,49.9,12.5,'USDA','Dispensa',170567],
+parmigiano:['Parmigiano Reggiano',392,35.8,3.2,25,0,'USDA','Frigo',170848],
+ciocco:['Cioccolato fondente 70%',598,7.8,45.9,42.6,10.9,'USDA','Dispensa',170273]
+};
+/* ---------- PASTI: [nome, {alimento:grammi}, preparazione] ---------- */
+const M={
+c:[
+['Porridge ai frutti di bosco',{avena:45,latte:200,bosco:100,mandorle:10},'Cuoci l\'avena nel latte 3-4 minuti, aggiungi frutta e mandorle.'],
+['Yogurt, avena e banana',{yogurt:200,avena:30,banana:100,mandorle:10},'Tutto in una ciotola. Si prepara anche la sera prima.'],
+['Pane e uova al pomodoro',{pane:60,uova:110,pomodori:100},'Uova strapazzate in padella antiaderente, pane tostato.'],
+['Pane, bresaola e arancia',{pane:60,bresaola:50,arancia:200},'Colazione salata veloce, senza cottura.'],
+['Coppa di yogurt e frutti di bosco',{yogurt:200,bosco:150,avena:40},'Avena tostata 2 minuti in padella per renderla croccante.']],
+p:[
+['Riso, pollo e zucchine',{riso:70,pollo:140,zucchine:250,olio:10},'Pollo a dadini e zucchine in padella, riso bollito. Ottimo in schiscetta.'],
+['Pasta integrale tonno e pomodorini',{pasta:70,tonno:120,pomodori:200,olio:8},'Buona anche fredda.'],
+['Farro con ceci, tonno e peperoni',{farro:50,ceci:120,tonno:80,peperoni:200,olio:8},'Peperoni al forno o in padella, tutto insieme. Si conserva 2 giorni.'],
+['Insalata di patate, uova, tonno e fagiolini',{patate:220,uova:110,tonno:60,fagiolini:200,olio:5},'Patate e fagiolini lessi, uova sode.'],
+['Riso con gamberi e zucchine',{riso:70,gamberi:150,zucchine:200,olio:8},'Gamberi saltati 3 minuti con zucchine a rondelle.'],
+['Pasta e lenticchie con bresaola',{pasta:60,lenticchie:150,carote:100,bresaola:40,olio:8},'Soffritto leggero di carota, lenticchie, pasta corta. Bresaola a parte come antipasto.'],
+['Panino al tacchino e insalatona',{pane:80,tacchino:140,insalata:150,pomodori:150,olio:10},'Tacchino alla piastra, insalata a parte.']],
+d:[
+['Merluzzo al forno con patate e broccoli',{merluzzo:200,patate:250,broccoli:250,olio:10},'Tutto in teglia, 200° per 20-25 minuti.'],
+['Salmone con spinaci',{salmone:120,spinaci:250,pane:60},'Salmone in padella senza grassi aggiunti, spinaci saltati.'],
+['Pollo con peperoni',{pollo:150,peperoni:250,pane:60,olio:10},'Straccetti di pollo e peperoni in padella.'],
+['Frittata di zucchine',{uova:165,zucchine:250,pane:50,insalata:100,olio:5},'3 uova. Al forno o in padella antiaderente.'],
+['Nasello al cartoccio con finocchi',{nasello:220,finocchi:250,patate:200,olio:10},'Cartoccio 15 minuti a 200°, finocchi gratinati.'],
+['Tacchino, broccoli e riso',{tacchino:150,broccoli:250,riso:50,olio:10},'Broccoli al vapore, tacchino alla piastra.'],
+['Zuppa di ceci e gamberi',{ceci:150,gamberi:150,carote:100,pane:40,olio:8},'Ceci e carote in poco brodo, gamberi negli ultimi 3 minuti, olio a crudo.']],
+s:[
+['Mela e mandorle',{mela:200,mandorle:15},''],
+['Yogurt e frutti di bosco',{yogurt:170,bosco:100},''],
+['Banana e cioccolato fondente',{banana:120,ciocco:10},''],
+['Pane e bresaola',{pane:40,bresaola:40},''],
+['Arancia e parmigiano',{arancia:200,parmigiano:20},'']]
+};
+const SLOT={c:'Colazione',p:'Pranzo',d:'Cena',s:'Spuntino'};
+const OFF={c:0,p:0,d:3,s:2};
+/* ---------- ALLENAMENTO (ginocchia: ampiezza senza dolore, niente salti) ---------- */
+const W={
+A:['Allenamento A',[
+['Leg press',3,'10-12','Scendi solo fin dove il ginocchio non fa male.'],
+['Lat machine',3,'10-12',''],
+['Chest press',3,'10-12',''],
+['Hip thrust / ponte glutei',3,'12-15','Non carica le ginocchia.'],
+['Pulley basso',3,'10-12',''],
+['Plank',3,'30-45 s','']],'Tapis roulant: camminata in pendenza 20-30 min'],
+B:['Allenamento B',[
+['Stacco rumeno con manubri',3,'10-12','Ginocchia morbide, schiena neutra.'],
+['Shoulder press',3,'10-12',''],
+['Leg curl',3,'12-15',''],
+['Rematore con manubrio',3,'10-12 per lato',''],
+['Abductor machine',3,'15',''],
+['Pallof press',3,'10 per lato','']],'Cyclette o ellittica 20-30 min']
+};
+const DAYS=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+const FLOOR=1300;
+/* ---------- STATO ---------- */
+const K='jessica-v1';
+const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDays:[1,4],persons:2,blood:''},
+ kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
+S.profile=Object.assign({},DEF.profile,S.profile);
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const TODAY=iso(new Date());
+let cur=TODAY,tab='oggi';
+const day=d=>S.log[d]||(S.log[d]={});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r5=x=>x<20?Math.round(x):Math.round(x/5)*5;
+/* ---------- CALCOLI ---------- */
+function age(){const b=new Date(S.profile.birth),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
+function avg7(end){let s=0,n=0;for(let i=0;i<7;i++){const w=(S.log[addD(end,-i)]||{}).w;if(w){s+=w;n++}}return n>=4?s/n:null}
+function lastW(){const ks=Object.keys(S.log).filter(k=>S.log[k].w).sort();return ks.length?S.log[ks[ks.length-1]].w:null}
+function weight(){return avg7(TODAY)||lastW()||S.profile.startWeight}
+function bmr(){return 10*weight()+6.25*S.profile.height-5*age()-161}           // Mifflin-St Jeor, donna
+function tdee(){return bmr()*1.2+S.profile.trainDays.length*250/7}               // sedentaria + sedute palestra
+function minK(){return Math.max(FLOOR,Math.round(tdee()*0.8/10)*10)}             // mai oltre -20% né sotto il minimo
+function target(){if(!S.kcal){S.kcal=Math.max(FLOOR,Math.round(tdee()*0.85/10)*10);save()}return S.kcal}
+function nut(items){const t=[0,0,0,0,0];for(const k in items){const f=F[k],g=items[k]/100;for(let i=0;i<5;i++)t[i]+=f[i+1]*g}return t}
+function dayIdx(d){return Math.round((new Date(d+'T12:00')-new Date('2026-01-05T12:00'))/864e5)}
+function pick(d,slot){const n=M[slot].length,sw=((S.log[d]||{}).sw||{})[slot]||0;return M[slot][(((dayIdx(d)+OFF[slot]+sw)%n)+n)%n]}
+function plan(d){ // scala le grammature perché il totale del giorno coincida con l'obiettivo
+ const raw={};let tot=0;for(const s in SLOT){raw[s]=pick(d,s);tot+=nut(raw[s][1])[0]}
+ const k=target()/tot,out={};
+ for(const s in SLOT){const it={};for(const a in raw[s][1])it[a]=r5(raw[s][1][a]*k);out[s]={name:raw[s][0],items:it,how:raw[s][2],n:nut(it)}}
+ return out}
+function trainFor(d){const wd=new Date(d+'T12:00').getDay(),i=S.profile.trainDays.slice().sort().indexOf(wd);return i<0?null:(i%2?'B':'A')}
+/* ---------- REVISIONE SETTIMANALE ---------- */
+function mean(key){let s=0,n=0;for(let i=0;i<7;i++){const v=(S.log[addD(TODAY,-i)]||{})[key];if(v){s+=v;n++}}return n?s/n:null}
+function nearPeriod(){const ps=Object.keys(S.log).filter(k=>S.log[k].per).sort();if(!ps.length)return false;const n=dayIdx(TODAY)-dayIdx(ps[ps.length-1]);return n<4||(n>=23&&n<=35)}
+function review(apply){
+ const a1=avg7(TODAY),a0=avg7(addD(TODAY,-7));
+ if(!a1||!a0)return{ok:false,msg:'Servono almeno 4 pesate in ciascuna delle ultime due settimane. Continua a pesarti al mattino: ci siamo quasi.'};
+ const rate=(a0-a1)/a0*100,fa=mean('fa'),en=mean('en');let delta=0,msg;
+ const sto=mean('sto');
+ if(rate>1){delta=100;msg='Stai perdendo più dell\'1% a settimana: troppo veloce. Aumento di 100 kcal per proteggere muscolo ed energia.'}
+ else if(rate>=0.5&&((fa&&fa>=4)||(en&&en<=2))){delta=100;msg='Il peso scende bene ma fame alta o energia bassa: +100 kcal. La costanza conta più della velocità.'}
+ else if(rate<0.25){
+  if(nearPeriod())msg='Peso quasi fermo, ma sei vicina al ciclo: la ritenzione idrica falsa il dato. Nessun cambio.';
+  else if(S.slow>=1&&target()-100>=minK()){delta=-100;msg='Peso fermo da due settimane: riduco di 100 kcal.'}
+  else if(S.slow>=1)msg='Peso fermo, ma sei già al minimo sicuro: non taglio altre calorie. Aggiungi 2.000 passi al giorno o una terza seduta.';
+  else msg='Peso quasi fermo questa settimana. Aspettiamo ancora 7 giorni prima di cambiare.';
+  if(apply)S.slow=delta?0:S.slow+1}
+ else{msg='Ritmo giusto. Non si cambia niente.';if(apply)S.slow=0}
+ if(apply){const from=target();S.kcal=Math.max(minK(),from+delta);S.adj.unshift({d:TODAY,from,to:S.kcal,rate:+rate.toFixed(2),msg});S.lastReview=TODAY;save()}
+ if(sto&&sto>=3.5)msg+=' Attenzione: questa settimana lo stomaco è andato male. Pasti più piccoli, niente caffè a digiuno, niente alcol; se continua oltre qualche giorno, parlane con il medico.';
+ return{ok:true,a0,a1,rate,delta,msg}}
+/* ---------- VISTE ---------- */
+const $=id=>document.getElementById(id);
+const V={};
+const TINT={c:['☕','rgba(255,180,84,.16)'],p:['🥗','rgba(61,220,151,.14)'],d:['🍽','rgba(96,165,250,.16)'],s:['🍎','rgba(255,61,129,.14)']};
+function macHTML(n,goal){return `<div class="mac"><div><b>${Math.round(n[0])}</b><span>kcal${goal?' / '+goal:''}</span></div><div><b>${Math.round(n[1])}</b><span>proteine g</span></div><div><b>${Math.round(n[2])}</b><span>carbo g</span></div><div><b>${Math.round(n[3])}</b><span>grassi g</span></div><div><b>${Math.round(n[4])}</b><span>fibra g</span></div></div>`}
+function mealCard(d,s,m,open){const L=day(d),on=(L.meals||{})[s];
+ return `<div class="card"><div class="row"><button class="chk ${on?'on':''}" onclick="tgMeal('${d}','${s}')" aria-label="Fatto">${on?'✓':''}</button>
+ <div class="ic" style="background:${TINT[s][1]}">${TINT[s][0]}</div><div class="grow"><span class="pill">${SLOT[s]}</span> <span class="note">${Math.round(m.n[0])} kcal · ${Math.round(m.n[1])} g prot.</span><div class="${on?'done':''}"><b>${m.name}</b></div></div></div>
+ <div class="row between" style="margin-top:10px"><span></span><button class="s" onclick="swap('${d}','${s}')">↻ Cambia piatto</button></div>
+ <details ${open?'open':''}><summary class="note">Ingredienti e preparazione</summary><ul class="ing">${Object.keys(m.items).map(k=>`<li>${F[k][0]}: <b>${m.items[k]} g</b></li>`).join('')}</ul>${m.how?`<p class="note">${m.how}</p>`:''}</details></div>`}
+window.tgMeal=(d,s)=>{const L=day(d);L.meals=L.meals||{};L.meals[s]=!L.meals[s];save();render()};
+window.swap=(d,s)=>{const L=day(d);L.sw=L.sw||{};L.sw[s]=(L.sw[s]||0)+1;save();render()};
+function scale(key,lab,lo,hi){const v=day(cur)[key];return `<label>${lab} <span class="note">(1 = ${lo}, 5 = ${hi})</span></label><div class="row scale">${[1,2,3,4,5].map(i=>`<button class="${v===i?'on':''}" onclick="setV('${key}',${i})">${i}</button>`).join('')}</div>`}
+window.setV=(k,v)=>{day(cur)[k]=v;save();render()};
+window.setW=v=>{const x=parseFloat(String(v).replace(',','.'));if(x>30&&x<250)day(cur).w=x;else delete day(cur).w;save();render()};
+window.go=n=>{cur=addD(cur,n);render()};
+window.water=n=>{const L=day(cur);L.water=Math.max(0,(L.water||0)+n);save();render()};
+window.tgSupp=id=>{const L=day(cur);L.supp=L.supp||{};L.supp[id]=!L.supp[id];save();render()};
+window.tgPer=()=>{const L=day(cur);L.per=!L.per;save();render()};
+function streak(){let n=0,d=TODAY;const ok=x=>{const l=S.log[x];return l&&(l.w||Object.values(l.meals||{}).some(Boolean))};if(!ok(d))d=addD(d,-1);while(ok(d)){n++;d=addD(d,-1)}return n}
+function hero(L,P,tot){const e=[0,0,0,0,0];let nd=0;for(const s in P)if((L.meals||{})[s]){nd++;P[s].n.forEach((v,i)=>e[i]+=v)}
+ const T=target(),pc=Math.min(1,e[0]/T),C=2*Math.PI*56,left=Math.max(0,Math.round(T-e[0])),st=streak();
+ const say=nd===4?'Giornata completa. Così si costruisce il risultato.':nd?'Ottimo ritmo, continua così.':['Un pasto alla volta. Si parte.','Oggi conta solo oggi.','Costanza batte perfezione.','Piccoli passi, grande strada.'][dayIdx(cur)%4];
+ const bar=(n,v,t,c)=>`<div class="bl"><span>${n}</span><span><b>${Math.round(v)}</b> / ${Math.round(t)} g</span></div><div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${c}"></i></div>`;
+ return `<div class="hero"><div class="row"><div class="ring"><svg viewBox="0 0 132 132"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#ff3d81"/></linearGradient></defs><circle cx="66" cy="66" r="56" fill="none" stroke="#2a2d37" stroke-width="11"/><circle cx="66" cy="66" r="56" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}" transform="rotate(-90 66 66)"/></svg><div><b>${left}</b><span>kcal rimaste</span></div></div>
+ <div class="grow">${bar('Proteine',e[1],tot[1],'#ff6a4d')}${bar('Carboidrati',e[2],tot[2],'#ffb454')}${bar('Grassi',e[3],tot[3],'#60a5fa')}</div></div>
+ <p class="say">${say}</p><div class="chips"><span class="chip">🎯 ${T} kcal</span><span class="chip">🍽 ${nd}/4 pasti</span>${st?`<span class="chip">🔥 ${st} ${st===1?'giorno':'giorni'} di fila</span>`:''}<span class="chip">💧 ${L.water||0}/8</span></div></div>`}
+V.oggi=()=>{const L=day(cur),P=plan(cur),tr=trainFor(cur),tot=[0,0,0,0,0];for(const s in P)P[s].n.forEach((v,i)=>tot[i]+=v);
+ const due=!S.lastReview?dayIdx(TODAY)-dayIdx(Object.keys(S.log).sort()[0]||TODAY)>=13:dayIdx(TODAY)-dayIdx(S.lastReview)>=7;
+ const a=avg7(cur);
+ return `<div class="row between datebar"><button onclick="go(-1)">‹</button><b>${cur===TODAY?'Oggi':''} ${new Date(cur+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b><button onclick="go(1)">›</button></div>
+ ${due&&cur===TODAY?`<div class="card" style="border-color:var(--g)"><b>È il momento della revisione settimanale</b><p class="note">Controllo i tuoi dati e, se serve, aggiusto il piano.</p><button class="p" onclick="show('misure')">Vai alla revisione</button></div>`:''}
+ ${hero(L,P,tot)}
+ ${tot[1]<100?`<div class="card"><b>Oggi il menu ha ${Math.round(tot[1])} g di proteine</b><p class="note">Aggiungi 2 misurini (20 g) di Nutrilite All Plant Protein nello yogurt, nel latte o in acqua: +16 g di proteine, 80 kcal.</p><div class="row"><button class="chk ${L.pp?'on':''}" onclick="setV('pp',${L.pp?0:1})">${L.pp?'✓':''}</button><span>Presa</span></div></div>`:''}
+ <div class="card"><h2>Mattina</h2><label>Peso a digiuno (kg)</label><input inputmode="decimal" value="${L.w||''}" placeholder="es. 79,4" onchange="setW(this.value)">
+ <p class="note">${a?'Media degli ultimi 7 giorni: <b>'+a.toFixed(1)+' kg</b>. Conta la media, non il numero di oggi.':'Il singolo giorno oscilla anche di 1 kg: guarderemo solo la media settimanale.'}</p></div>
+ ${Object.keys(SLOT).map(s=>mealCard(cur,s,P[s])).join('')}
+ <div class="card"><div class="row between"><h2>Acqua</h2><span><b>${L.water||0}</b> / 8 bicchieri</span></div><div class="row"><button onclick="water(-1)">−</button><button class="p grow" onclick="water(1)">+ 1 bicchiere</button></div></div>
+ <div class="card"><h2>Allenamento</h2>${tr?`<div class="row"><div class="grow"><b>${W[tr][0]}</b><div class="note">${W[tr][1].length} esercizi + cardio · circa 60 min</div></div><button class="p" onclick="show('allen')">${L.trDone?'Fatto ✓':'Apri'}</button></div>`:`<p class="note">Oggi niente palestra. Una camminata di 30-45 minuti vale tantissimo.</p><div class="row"><button class="chk ${L.walk?'on':''}" onclick="setV('walk',${L.walk?0:1})">${L.walk?'✓':''}</button><span>Camminata fatta</span></div>`}</div>
+ <div class="card"><h2>Integratori</h2>${S.supps.length?S.supps.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="row" style="margin:6px 0"><button class="chk ${(L.supp||{})[x.id]?'on':''}" onclick="tgSupp('${x.id}')">${(L.supp||{})[x.id]?'✓':''}</button><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.time)} · ${esc(x.dose)}</div></div></div>`).join(''):`<p class="note">Non hai ancora inserito i tuoi prodotti.</p><button onclick="show('altro')">Aggiungi integratori</button>`}</div>
+ <div class="card"><h2>Come stai oggi</h2>${scale('en','Energia','scarica','piena')}${scale('sl','Sonno','pessimo','ottimo')}${scale('fa','Fame','nessuna','fortissima')}${scale('st','Stress','calma','altissimo')}${scale('sto','Stomaco','benissimo','molto male')}
+ <div class="row" style="margin-top:12px"><button class="chk ${L.per?'on':''}" onclick="tgPer()">${L.per?'✓':''}</button><span>Oggi è iniziato il ciclo</span></div></div>`};
+V.pasti=()=>{const ps=S.profile.persons;let h=`<div class="card"><div class="row between"><h2>Lista della spesa · 7 giorni</h2><select style="width:auto" onchange="S.profile.persons=+this.value;save();render()"><option value="1" ${ps==1?'selected':''}>1 persona</option><option value="2" ${ps==2?'selected':''}>2 persone</option></select></div>`;
+ const tot={};for(let i=0;i<7;i++){const P=plan(addD(TODAY,i));for(const s in P)for(const k in P[s].items)tot[k]=(tot[k]||0)+P[s].items[k]*ps}
+ const cats={};for(const k in tot)(cats[F[k][7]]=cats[F[k][7]]||[]).push(k);
+ for(const c of Object.keys(cats).sort()){h+=`<h3>${c}</h3>`+cats[c].map(k=>`<div class="row" style="margin:5px 0"><button class="chk ${S.shop[k]?'on':''}" onclick="S.shop['${k}']=!S.shop['${k}'];save();render()">${S.shop[k]?'✓':''}</button><span class="grow ${S.shop[k]?'done':''}">${F[k][0]}</span><b>${tot[k]>=1000?(tot[k]/1000).toFixed(1)+' kg':Math.ceil(tot[k]/10)*10+' g'}</b></div>`).join('')}
+ h+=`<p><button class="s" onclick="S.shop={};save();render()">Azzera spunte</button></p></div><h2 style="margin-top:16px">Menu della settimana</h2><p class="note">Con "Cambia" sostituisci un piatto con uno equivalente: le grammature si ricalcolano da sole.</p>`;
+ for(let i=0;i<7;i++){const d=addD(TODAY,i),P=plan(d);h+=`<details class="card" ${i?'':'open'}><summary>${new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'short'})}</summary>${Object.keys(SLOT).map(s=>mealCard(d,s,P[s])).join('')}</details>`}
+ h+=`<details class="card"><summary>Tabella alimenti e fonti</summary><p class="note">Valori per 100 g, alimento crudo salvo indicato. Fonte: USDA FoodData Central (SR Legacy); il numero è il codice FDC per ritrovare la scheda su fdc.nal.usda.gov. Latte e yogurt senza lattosio: stessi valori del prodotto normale. Bresaola: voce USDA "Beef, cured, dried". Nasello: "Fish, whiting". Farro: "Spelt, uncooked". Se un prodotto confezionato ha un'etichetta diversa, vale l'etichetta.</p><table><tr><th>Alimento</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th>Fibra</th><th>FDC</th></tr>${Object.values(F).map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td><td>${f[8]}</td></tr>`).join('')}</table></details>`;return h};
+window.setSet=(i,j,f,v)=>{const L=day(cur);L.tr=L.tr||{};const a=L.tr[i]=L.tr[i]||[];a[j]=a[j]||['',''];a[j][f]=v;save()};
+function prevSets(wk,i){const ks=Object.keys(S.log).filter(k=>k<cur&&S.log[k].tr&&trainFor(k)===wk).sort();return ks.length?(S.log[ks[ks.length-1]].tr[i]||[]):[]}
+V.allen=()=>{let wk=trainFor(cur);const L=day(cur);const forced=L.trForce;if(forced)wk=forced;
+ let h=`<div class="card"><h2>Le tue sedute</h2><p class="note">Giorni di palestra (minimo 2 a settimana):</p><div class="row" style="flex-wrap:wrap">${DAYS.map((n,i)=>`<button class="s ${S.profile.trainDays.includes(i)?'p':''}" onclick="tgDay(${i})">${n}</button>`).join('')}</div></div>`;
+ if(!wk)return h+`<div class="card"><p>Oggi non è un giorno di palestra.</p><div class="row"><button onclick="day(cur).trForce='A';save();render()">Faccio la A</button><button onclick="day(cur).trForce='B';save();render()">Faccio la B</button></div></div>`+tips();
+ const w=W[wk];h+=`<div class="card"><h2>${w[0]}</h2><p class="note">Riscaldamento: 5-8 minuti di camminata. Recupero 60-90 secondi tra le serie.</p>`;
+ w[1].forEach((e,i)=>{const pv=prevSets(wk,i),cs=(L.tr||{})[i]||[];h+=`<h3>${e[0]} <span class="note">· ${e[1]} × ${e[2]}</span></h3>${e[3]?`<div class="note">${e[3]}</div>`:''}<table><tr><th>Serie</th><th>kg</th><th>Ripetizioni</th><th class="note">Ultima volta</th></tr>${[0,1,2].map(j=>`<tr><td>${j+1}</td><td><input inputmode="decimal" value="${esc((cs[j]||[])[0]||'')}" onchange="setSet(${i},${j},0,this.value)"></td><td><input inputmode="numeric" value="${esc((cs[j]||[])[1]||'')}" onchange="setSet(${i},${j},1,this.value)"></td><td class="note">${pv[j]&&pv[j][1]?esc(pv[j][0]||'–')+' × '+esc(pv[j][1]):'–'}</td></tr>`).join('')}</table>`});
+ h+=`<h3>Cardio finale</h3><p class="note">${w[2]}</p><button class="p" style="width:100%" onclick="day(cur).trDone=!day(cur).trDone;save();render()">${L.trDone?'Seduta completata ✓':'Segna seduta completata'}</button></div>`;return h+tips()};
+function tips(){return `<div class="card"><h2>Regole semplici</h2><ul class="ing"><li>Quando completi tutte le serie al numero più alto di ripetizioni, la volta dopo aumenta il carico (2,5-5 kg o una piastra).</li><li>Ginocchia: nessun esercizio deve dare dolore. Se compare, riduci l'ampiezza o il carico; se resta, salta l'esercizio e senti un fisioterapista.</li><li>Niente salti né corsa per ora: camminata in pendenza, cyclette, ellittica.</li><li>Settimana piena di lavoro? Una seduta è meglio di zero.</li></ul></div>`}
+window.tgDay=i=>{const a=S.profile.trainDays,k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save();render()};
+function chart(){const ks=Object.keys(S.log).filter(k=>S.log[k].w).sort().slice(-90);if(ks.length<2)return '<p class="note">Il grafico comparirà dopo le prime pesate.</p>';
+ const pts=ks.map(k=>({x:dayIdx(k),w:S.log[k].w,a:avg7(k)})),x0=pts[0].x,x1=pts[pts.length-1].x||x0+1,ws=pts.map(p=>p.w),lo=Math.min(...ws)-1,hi=Math.max(...ws)+1;
+ const X=x=>30+(x-x0)/Math.max(1,x1-x0)*280,Y=w=>150-(w-lo)/(hi-lo)*135;
+ const line=pts.filter(p=>p.a).map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.a).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 320 165" role="img" aria-label="Andamento del peso"><text x="2" y="${Y(hi)+10}" font-size="10" fill="currentColor">${hi.toFixed(0)}</text><text x="2" y="${Y(lo)}" font-size="10" fill="currentColor">${lo.toFixed(0)}</text>${pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.w)}" r="2.2" fill="#5b6170"/>`).join('')}<path d="${line}" fill="none" stroke="#ff5a6a" stroke-width="2.5"/></svg><p class="note">Punti grigi: pesate. Linea rossa: media di 7 giorni.</p>`}
+window.doReview=()=>{const r=review(true);alert(r.msg+(r.ok?'\n\nObiettivo: '+target()+' kcal':''));render()};
+window.addPerim=()=>{const g=id=>parseFloat($(id).value.replace(',','.'))||null;const p={d:TODAY,v:g('pv'),f:g('pf'),b:g('pb'),c:g('pc')};if(p.v||p.f||p.b||p.c){S.perim=S.perim.filter(x=>x.d!==TODAY);S.perim.unshift(p);save();render()}};
+V.misure=()=>{const a=avg7(TODAY),r=review(false),w=weight(),st=S.profile.startWeight,gl=S.profile.goalWeight,pr=Math.max(0,Math.min(100,(st-w)/(st-gl)*100)),lp=S.perim[0],dueP=!lp||dayIdx(TODAY)-dayIdx(lp.d)>=14;
+ return `<div class="card"><h2>Peso</h2><div class="row between"><div><b style="font-size:26px">${a?a.toFixed(1):(lastW()||st)}</b> kg <span class="note">${a?'media 7 giorni':'ultimo dato'}</span></div><div class="note">${st} → ${gl} kg</div></div>
+ <div style="height:8px;background:#2a2d37;border-radius:9px;margin:8px 0"><div style="height:8px;width:${pr}%;background:var(--grad);border-radius:9px"></div></div>${chart()}</div>
+ <div class="card"><h2>Revisione settimanale</h2>${r.ok?`<p>Media: ${r.a0.toFixed(1)} → <b>${r.a1.toFixed(1)} kg</b> (${r.rate>=0?'−':'+'}${Math.abs(r.rate).toFixed(2)}% a settimana)</p>`:''}<p class="note">${r.msg}</p>${r.ok?`<button class="p" onclick="doReview()" ${S.lastReview===TODAY?'disabled':''}>${S.lastReview===TODAY?'Revisione fatta oggi':'Applica revisione'}</button>`:''}
+ <p class="note">Obiettivo attuale: <b>${target()} kcal</b> · metabolismo basale ${Math.round(bmr())} · consumo stimato ${Math.round(tdee())} · minimo sicuro ${minK()}</p>
+ ${S.adj.length?`<details><summary class="note">Storico revisioni</summary>${S.adj.map(x=>`<p class="note"><b>${x.d}</b>: ${x.from} → ${x.to} kcal. ${x.msg}</p>`).join('')}</details>`:''}</div>
+ <div class="card"><h2>Circonferenze <span class="note">ogni 2 settimane</span></h2>${dueP?'<p class="note warn">È ora di misurare.</p>':''}<div class="grid4"><div><label>Vita</label><input id="pv" inputmode="decimal"></div><div><label>Fianchi</label><input id="pf" inputmode="decimal"></div><div><label>Braccio</label><input id="pb" inputmode="decimal"></div><div><label>Coscia</label><input id="pc" inputmode="decimal"></div></div><p><button class="p" onclick="addPerim()">Salva misure (cm)</button></p>
+ ${S.perim.length?`<table><tr><th>Data</th><th>Vita</th><th>Fianchi</th><th>Braccio</th><th>Coscia</th></tr>${S.perim.map(p=>`<tr><td>${p.d.slice(5)}</td><td>${p.v||'–'}</td><td>${p.f||'–'}</td><td>${p.b||'–'}</td><td>${p.c||'–'}</td></tr>`).join('')}</table>`:''}
+ <p class="note">Sempre al mattino, stesso punto, metro morbido non stretto. Le foto sono facoltative: se vuoi, falle con il telefono lo stesso giorno.</p></div>`};
+window.addSupp=()=>{const n=$('sn').value.trim();if(!n)return;S.supps.push({id:'s'+Date.now(),name:n,dose:$('sd').value.trim(),time:$('st').value||'08:00'});save();render()};
+window.delSupp=id=>{if(confirm('Eliminare questo integratore?')){S.supps=S.supps.filter(x=>x.id!==id);save();render()}};
+window.setP=(k,v)=>{S.profile[k]=k==='birth'||k==='blood'||k==='name'?v:parseFloat(v);if(k!=='blood'&&k!=='name')S.kcal=0;save();render()};
+window.exportD=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='piano-backup-'+TODAY+'.json';a.click()};
+window.importD=f=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.profile)throw 0;localStorage.setItem(K,JSON.stringify(o));location.reload()}catch(e){alert('File non valido')}};r.readAsText(f)};
+window.askNotif=async()=>{if(!('Notification' in window))return alert('Notifiche non disponibili su questo dispositivo.');const p=await Notification.requestPermission();if(p==='granted')schedule();render()};
+V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori</h2><p class="note">Scelti per te tra i prodotti Nutrilite su amway.it, alle dosi dell'etichetta. Portali al medico insieme alle analisi: la vitamina D va confermata dal valore nel sangue.</p>
+ <details><summary class="note">Perché questi tre</summary><ul class="ing"><li><b>Vitamina D</b> (1 compressa = 15 µg): in inverno e con peso alto è la carenza più comune. Con il pranzo, perché senza cistifellea si assorbe meglio insieme al cibo.</li><li><b>Omega-3 Triple Strength</b> (1 perla = EPA 286 mg + DHA 214 mg): mangi soprattutto pesce bianco, che ne ha poco. Sempre a stomaco pieno. Contiene pesce.</li><li><b>All Plant Protein</b> (1 misurino da 10 g = 8 g di proteine): senza latte, solo nei giorni in cui il menu resta sotto 100 g di proteine. Contiene soia e glutine.</li></ul></details>
+ <details><summary class="note">Cosa non ti serve, e perché</summary><ul class="ing"><li><b>Double X</b>: l'etichetta lo sconsiglia con alterazioni della funzione biliare. Per te no.</li><li><b>Daily</b>: contiene 10 mg di ferro, che può irritare la gastrite. Si decide solo dopo le analisi.</li><li><b>Balance Within Probiotics</b> e <b>bodykey Frappé</b>: contengono latte; il Frappé ha anche molto zucchero.</li><li><b>bodykey Tisana</b>: mate, tè verde e liquirizia, non adatta alla gastrite.</li><li><b>CLA 500</b>: effetto sul peso minimo e disturbi digestivi possibili.</li><li><b>Appetite Controller</b> e <b>Fibre Powder</b>: il menu arriva già a 22-40 g di fibra al giorno.</li><li><b>Cal Mag D Plus</b>: la vitamina D la prendi già; calcio e magnesio si valutano con le analisi.</li></ul><p class="note">Nessun integratore fa dimagrire: il lavoro lo fanno menu, palestra e costanza.</p></details>
+ ${S.supps.map(x=>`<div class="row" style="margin:6px 0"><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.time)} · ${esc(x.dose)}</div></div><button class="s" onclick="delSupp('${x.id}')">Elimina</button></div>`).join('')}
+ <label>Nome del prodotto</label><input id="sn"><div class="grid2"><div><label>Dose</label><input id="sd" placeholder="es. 1 compressa"></div><div><label>Orario</label><input id="st" type="time" value="08:00"></div></div><p><button class="p" onclick="addSupp()">Aggiungi</button></p></div>
+ <div class="card"><h2>Promemoria</h2><p class="note">07:30 peso · 13:00 pranzo · 18:00 allenamento (giorni di palestra) · 21:30 come stai · integratori al loro orario. Funzionano quando l'app è aperta o in background recente.</p><button onclick="askNotif()">${('Notification' in window)&&Notification.permission==='granted'?'Promemoria attivi ✓':'Attiva promemoria'}</button></div>
+ <div class="card"><h2>Profilo</h2><div class="grid2"><div><label>Data di nascita</label><input type="date" value="${p.birth}" onchange="setP('birth',this.value)"></div><div><label>Altezza (cm)</label><input inputmode="numeric" value="${p.height}" onchange="setP('height',this.value)"></div><div><label>Peso iniziale (kg)</label><input inputmode="decimal" value="${p.startWeight}" onchange="setP('startWeight',this.value)"></div><div><label>Peso obiettivo (kg)</label><input inputmode="decimal" value="${p.goalWeight}" onchange="setP('goalWeight',this.value)"></div></div>
+ <label>Data delle ultime analisi del sangue</label><input type="date" value="${p.blood}" onchange="setP('blood',this.value)">${p.blood?'':'<p class="note warn">Analisi ancora da fare: portale al medico prima di cambiare integratori.</p>'}
+ <p class="note">Piano impostato su: senza lattosio, pasti con grassi distribuiti (senza cistifellea), cotture leggere (gastrite), niente cavoletti di Bruxelles, cavolfiore, coniglio, selvaggina.</p></div>
+ <div class="card"><h2>Stomaco e digestione</h2><ul class="ing"><li>Ogni pasto del piano resta sotto circa 25 g di grassi: senza cistifellea i grassi vanno distribuiti, non concentrati.</li><li>Cotture: forno, vapore, piastra, padella antiaderente. Olio a crudo, niente fritti.</li><li>Tre pasti e uno spuntino a orari regolari: lo stomaco vuoto a lungo peggiora la gastrite.</li><li>Pomodoro, arancia e peperoni danno fastidio? Usa "Cambia" e segna lo stomaco ogni sera: la revisione settimanale ne tiene conto.</li><li>Integratori sempre a stomaco pieno.</li></ul></div>
+ <div class="card"><h2>Caffè, dolci, alcol, ristorante</h2><ul class="ing"><li>Caffè: meglio dopo aver mangiato qualcosa, non a stomaco vuoto.</li><li>Dolce: uno spuntino del piano contiene già cioccolato fondente; un dolce fuori piano a settimana non rovina niente.</li><li>Alcol: irrita la gastrite e pesa sulle calorie. Se bevi, un bicchiere con il pasto.</li><li>Ristorante: pesce o carne alla griglia, verdura, un solo tra pane, pasta e dolce. Il giorno dopo si riparte dal piano, senza compensare.</li></ul></div>
+ <div class="card"><h2>I miei dati</h2><p class="note">Tutto resta solo su questo telefono. Fai un backup ogni tanto.</p><div class="row"><button onclick="exportD()">Esporta backup</button><label class="btn" style="margin:0;color:var(--tx);font-size:16px">Importa<input type="file" accept="application/json" hidden onchange="importD(this.files[0])"></label></div></div>
+ <p class="note" style="padding:0 6px">Questa app è uno strumento di organizzazione, non sostituisce medico o dietista. Con dolore addominale, capogiri, stanchezza persistente o ciclo che salta: fermati e chiedi un parere.</p>`};
+V.setup=()=>`<div class="card"><h2>Benvenuta</h2><p class="note">Inserisci i tuoi dati una sola volta. Restano solo su questo telefono.</p><label>Nome</label><input id="un"><div class="grid2"><div><label>Data di nascita</label><input id="ub" type="date"></div><div><label>Altezza (cm)</label><input id="uh" inputmode="numeric"></div><div><label>Peso attuale (kg)</label><input id="uw" inputmode="decimal"></div><div><label>Peso obiettivo (kg)</label><input id="ug" inputmode="decimal"></div></div><p><button class="p" style="width:100%" onclick="setup()">Inizia</button></p></div>`;
+window.setup=()=>{const f=id=>parseFloat($(id).value.replace(',','.')),p=S.profile,h=f('uh'),w=f('uw'),g=f('ug'),b=$('ub').value;if(!b||!(h>120&&h<220)||!(w>35&&w<250)||!(g>35&&g<w))return alert('Controlla i dati: servono data di nascita, altezza, peso e un obiettivo più basso del peso attuale.');
+ if(g/(h/100)**2<18.5)return alert('Questo obiettivo porterebbe sotto il peso sano per la tua altezza. Scegline uno più alto.');
+ p.name=$('un').value.trim();p.birth=b;p.height=h;p.startWeight=w;p.goalWeight=g;S.kcal=0;if(!S.supps.length)S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa con il pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla con il pranzo',time:'13:00'}];save();tab='oggi';render()};
+const TABS=[['oggi','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>','Oggi'],['pasti','<path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10M17 3c-2 1-3 3-3 6v3h3zm0 9v9"/>','Pasti'],['allen','<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>','Palestra'],['misure','<path d="M3 17l5-5 4 3 8-9M15 6h5v5"/>','Misure'],['altro','<circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/>','Altro']];
+window.show=t=>{tab=t;window.scrollTo(0,0);render()};
+function render(){if(!S.profile.height){$('ttl').textContent='Il mio piano';$('sub').textContent='';$('nav').innerHTML='';$('app').innerHTML=V.setup();return}const y=window.scrollY;$('ttl').textContent='Ciao'+(S.profile.name?', '+S.profile.name:'')+' 👋';$('sub').textContent=target()+' kcal · '+weight().toFixed(1)+' kg → '+S.profile.goalWeight+' kg';
+ $('app').innerHTML=V[tab]();$('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="show('${t[0]}')"><svg viewBox="0 0 24 24">${t[1]}</svg>${t[2]}</button>`).join('');window.scrollTo(0,y)}
+/* ---------- PROMEMORIA ---------- */
+function schedule(){if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const L=[['07:30','Buongiorno! Peso a digiuno e via.'],['13:00','Pranzo: apri l\'app per vedere cosa c\'è oggi.'],['21:30','Due tocchi: energia, sonno, fame, stress.']];
+ if(trainFor(TODAY))L.push(['18:00','Oggi palestra: '+W[trainFor(TODAY)][0]]);S.supps.forEach(x=>L.push([x.time,'Integratore: '+x.name+(x.dose?' ('+x.dose+')':'')]));
+ const now=new Date();L.forEach(([t,m])=>{const[h,mi]=t.split(':'),d=new Date();d.setHours(+h,+mi,0,0);const ms=d-now;if(ms>0)setTimeout(()=>{navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Il mio piano',{body:m,icon:'icon-192.png'})):new Notification('Il mio piano',{body:m})},ms)})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+render();schedule();
+</script>
+</body>
+</html>
