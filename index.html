@@ -166,7 +166,7 @@ const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDa
  kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
 S.profile=Object.assign({},DEF.profile,S.profile);
-try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(typeof q.a==='string'&&q.a.startsWith('data:image/'))S.avatar=q.a;if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});}localStorage.setItem(K,JSON.stringify(S));history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(typeof q.a==='string'&&q.a.startsWith('data:image/'))S.avatar=q.a;if(Array.isArray(q.l)&&q.l.length===7&&q.l.every(x=>typeof x==='string'&&x.startsWith('data:image/')))S.looks=q.l;if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});}localStorage.setItem(K,JSON.stringify(S));history.replaceState(null,'',location.pathname)}}catch(e){}
 if(!S.supps.length&&!S.suppSeed){S.suppSeed=1;S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa, a fine pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla, a fine pranzo',time:'13:00'}]}
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
@@ -257,11 +257,11 @@ function coach(){const n=S.profile.name||'',L=S.log[TODAY]||{},m=L.meals||{},sp=
  else if(h<7.5)msg='Buongiorno'+(n?' '+n:'')+'! Alle 7:30 bilancia, poi colazione.';
  else{const nx=todo.find(t=>t[0]>h&&t[0]<22);const hh=nx?Math.floor(nx[0])+':'+String(Math.round(nx[0]%1*60)).padStart(2,'0'):'';msg='Brava, sei in pari. '+(nx?'Prossimo appuntamento alle '+hh+'. Fino ad allora, acqua.':'Per oggi hai fatto tutto quello che serviva.')}
  if(old&&!seen&&done<6&&h<22.75)msg='Ieri non ti ho vista. Nessun dramma: oggi si riparte. '+msg;
- const look=LOOK[now.getDay()],av=avatar(64).replace('style="','style="background:linear-gradient(#17191f,#17191f) padding-box,'+look+' border-box;');
+ const look=LOOK[now.getDay()],lk=(S.looks||[])[now.getDay()],av=(lk?`<img class="av" style="width:76px;height:76px" src="${esc(lk)}" alt="">`:avatar(64)).replace('style="','style="background:linear-gradient(#17191f,#17191f) padding-box,'+look+' border-box;');
  if(S.greet!==TODAY){const b=briefing();SAY.b=b.join(' ');return `<div class="coach">${av}<div class="bub"><b>Il tuo programma di oggi</b><p class="brief">${b.map(esc).join('<br>')}</p><div class="row" style="margin-top:10px"><button class="p grow" onclick="speak('b')">▶ Ascolta</button><button onclick="speak();S.greet=TODAY;save();render()">Ho capito</button></div></div></div>`}
  SAY.m=msg;
  return `<div class="coach">${av}<div class="bub"><b>La tua coach</b><p>${msg}</p><div class="row" style="margin-top:8px"><button class="sm" onclick="speak('m')">🔊 Ascolta</button><button class="sm" onclick="speak();S.greet='';save();render()">Programma di oggi</button></div></div></div>`}
-const LOOK=['linear-gradient(135deg,#ffd24d,#ff7a4d)','linear-gradient(135deg,#ff7a4d,#ff3d81)','linear-gradient(135deg,#4dd0ff,#5b7cff)','linear-gradient(135deg,#3ddc97,#4dd0ff)','linear-gradient(135deg,#b56bff,#ff3d81)','linear-gradient(135deg,#ff3d81,#ffd24d)','linear-gradient(135deg,#3ddc97,#ffd24d)'],SAY={};
+const LOOK=['linear-gradient(135deg,#ffd24d,#ff7a4d)','linear-gradient(135deg,#ff7a4d,#ff3d81)','linear-gradient(135deg,#4dd0ff,#5b7cff)','linear-gradient(135deg,#3ddc97,#4dd0ff)','linear-gradient(135deg,#b56bff,#ff3d81)','linear-gradient(135deg,#ff3d81,#ffd24d)','linear-gradient(135deg,#ffd24d,#6b5320)'],SAY={};
 function briefing(){const n=S.profile.name||'',P=plan(TODAY),tr=trainFor(TODAY),d=new Date(),h=d.getHours(),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
  const b=[(h<12?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera')+(n?' '+n:'')+'! Oggi è '+d.toLocaleDateString('it-IT',{weekday:'long'})+'.','Appena sveglia: bilancia, a digiuno.','A colazione: '+lc(P.c.name)+'.','A pranzo: '+lc(P.p.name)+'.'];
  if(S.supps.length)b.push('A fine pranzo: '+S.supps.map(x=>x.name).join(' e ')+'.');
