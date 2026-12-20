@@ -55,6 +55,7 @@ details summary{cursor:pointer;font-weight:600}
 .ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .av{border-radius:50%;object-fit:cover;flex:none;border:3px solid transparent;background:linear-gradient(#17191f,#17191f) padding-box,var(--grad) border-box;display:flex;align-items:center;justify-content:center}
 .coach{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px}.bub{background:var(--card);border:1px solid #4a2c3a;border-radius:6px 22px 22px 22px;padding:12px 14px;flex:1}.bub b{font-size:12px;color:var(--a);text-transform:uppercase;letter-spacing:.5px}.bub p{margin:4px 0 0;font-size:16px;font-weight:600;line-height:1.35}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.shops a{text-decoration:none;display:flex;flex-direction:column;padding:12px}.shops a span{font-size:12px;color:var(--mu)}
 .tm{display:flex;align-items:center;gap:10px;margin:22px 4px 0}.tm b{background:var(--grad);color:#fff;border-radius:99px;padding:3px 11px;font-size:13px}.tm span{font-weight:750;font-size:17px}.tm+.card{margin-top:8px}
 .amw{border-color:#4a2c3a;background:linear-gradient(135deg,#221a24,#17191f)}.tip{margin:4px 6px}
 .datebar b{text-transform:capitalize}.datebar button{border-radius:50%;width:40px;height:40px;padding:0}
@@ -216,6 +217,8 @@ function review(apply){
 /* ---------- VISTE ---------- */
 const $=id=>document.getElementById(id);
 const V={};
+const SHOPS=[['Lidl','https://lidl.everli.com/','con Everli'],['Esselunga','https://spesaonline.esselunga.it/','a casa'],['Ipercoop · Coop','https://easycoop.com/store','EasyCoop'],['Conad','https://spesaonline.conad.it/','spesa a casa'],['Tutti i negozi','https://it.everli.com/','Everli'],['Caprabo','https://www.capraboacasa.com/','solo in Spagna']];
+window.copyList=(b,i)=>{navigator.clipboard.writeText(_sl[i]).then(()=>{const o=b.textContent;b.textContent='Copiata ✓';setTimeout(()=>b.textContent=o,1500)},()=>alert(_sl[i]))};
 const TINT={c:['☕','rgba(255,180,84,.16)'],p:['🥗','rgba(61,220,151,.14)'],d:['🍽','rgba(96,165,250,.16)'],s:['🍎','rgba(255,61,129,.14)']};
 function macHTML(n,goal){return `<div class="mac"><div><b>${Math.round(n[0])}</b><span>kcal${goal?' / '+goal:''}</span></div><div><b>${Math.round(n[1])}</b><span>proteine g</span></div><div><b>${Math.round(n[2])}</b><span>carbo g</span></div><div><b>${Math.round(n[3])}</b><span>grassi g</span></div><div><b>${Math.round(n[4])}</b><span>fibra g</span></div></div>`}
 function mealCard(d,s,m,open){const L=day(d),on=(L.meals||{})[s];
@@ -303,7 +306,13 @@ V.pasti=()=>{const ps=S.profile.persons;let h=`<div class="card"><div class="row
  const tot={};for(let i=0;i<7;i++){const P=plan(addD(TODAY,i));for(const s in P)for(const k in P[s].items)tot[k]=(tot[k]||0)+P[s].items[k]*ps}
  const cats={};for(const k in tot)(cats[F[k][7]]=cats[F[k][7]]||[]).push(k);
  for(const c of Object.keys(cats).sort()){h+=`<h3>${c}</h3>`+cats[c].map(k=>`<div class="row" style="margin:5px 0"><button class="chk ${S.shop[k]?'on':''}" onclick="S.shop['${k}']=!S.shop['${k}'];save();render()">${S.shop[k]?'✓':''}</button><span class="grow ${S.shop[k]?'done':''}">${F[k][0]}</span><b>${tot[k]>=1000?(tot[k]/1000).toFixed(1)+' kg':Math.ceil(tot[k]/10)*10+' g'}</b></div>`).join('')}
- h+=`<p><button class="s" onclick="S.shop={};save();render()">Azzera spunte</button></p></div><h2 style="margin-top:16px">Menu della settimana</h2><p class="note">Con "Cambia" sostituisci un piatto con uno equivalente: le grammature si ricalcolano da sole.</p>`;
+ const q=k=>tot[k]>=1000?(tot[k]/1000).toFixed(1).replace('.',',')+' kg':Math.ceil(tot[k]/10)*10+' g';
+ window._sl=[Object.keys(tot).map(k=>F[k][0].replace(/ \(.*\)/,'')).join('\n'),Object.keys(tot).map(k=>F[k][0].replace(/ \(.*\)/,'')+' - '+q(k)).join('\n')];
+ h+=`<p><button class="s" onclick="S.shop={};save();render()">Azzera spunte</button></p></div>
+ <div class="card amw"><h2>🛒 Ordina con consegna a casa</h2><p class="note">1. Copia la lista. 2. Apri il supermercato, inserisci l'indirizzo e accedi. 3. Cerca i prodotti (su Everli: «Acquista dalla tua lista» e incolla).</p>
+ <div class="row"><button class="p grow" onclick="copyList(this,0)">Copia la lista</button><button class="grow" onclick="copyList(this,1)">Con le quantità</button></div>
+ <div class="shops">${SHOPS.map(x=>`<a class="btn" href="${x[1]}" target="_blank" rel="noopener"><b>${x[0]}</b><span>${x[2]}</span></a>`).join('')}</div>
+ <p class="note">Ogni sito ti dice subito se consegna al tuo indirizzo. Se un prodotto manca, prendi il più simile.</p></div><h2 style="margin-top:16px">Menu della settimana</h2><p class="note">Con "Cambia" sostituisci un piatto con uno equivalente: le grammature si ricalcolano da sole.</p>`;
  for(let i=0;i<7;i++){const d=addD(TODAY,i),P=plan(d);h+=`<details class="card" ${i?'':'open'}><summary>${new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'short'})}</summary>${Object.keys(SLOT).map(s=>mealCard(d,s,P[s])).join('')}</details>`}
  h+=`<details class="card"><summary>Tabella alimenti e fonti</summary><p class="note">Valori per 100 g, alimento crudo salvo indicato. Fonte: USDA FoodData Central (SR Legacy); il numero è il codice FDC per ritrovare la scheda su fdc.nal.usda.gov. Latte e yogurt senza lattosio: stessi valori del prodotto normale. Bresaola: voce USDA "Beef, cured, dried". Nasello: "Fish, whiting". Farro: "Spelt, uncooked". Se un prodotto confezionato ha un'etichetta diversa, vale l'etichetta.</p><table><tr><th>Alimento</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th>Fibra</th><th>FDC</th></tr>${Object.values(F).map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td><td>${f[8]}</td></tr>`).join('')}</table></details>`;return h};
 window.setSet=(i,j,f,v)=>{const L=day(cur);L.tr=L.tr||{};const a=L.tr[i]=L.tr[i]||[];a[j]=a[j]||['',''];a[j][f]=v;save()};
