@@ -385,7 +385,7 @@ function chatDraw(){let d=$('chat');if(!d){d=document.createElement('div');d.id=
 const DAYS=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 const FLOOR=1300;
 /* ---------- STATO ---------- */
-const K='jessica-v1';const VER=16;
+const K='jessica-v1';const VER=17;
 const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDays:[1,4],persons:2,blood:''},
  kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
@@ -394,6 +394,8 @@ try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(lo
 if(!S.supps.length&&!S.suppSeed){S.suppSeed=1;S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa, a fine pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla, a fine pranzo',time:'13:00'}]}
 if(!S.repSeed){S.repSeed=1;S.rep=Object.assign({fagiolini:'',mandorle:'',noci:'',nocciole:''},S.rep||{})}
 for(const k in S.foods||{}){F[k]=S.foods[k].f;G[k]=S.foods[k].g}
+for(const s in S.myR||{})(S.myR[s]||[]).forEach(r=>M[s].push(r));
+try{if(location.hash.startsWith('#do=')){S.pend=decodeURIComponent(location.hash.slice(4).replace(/\+/g,' '));history.replaceState(null,'',location.pathname)}}catch(e){}
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
 const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -457,8 +459,26 @@ function aiData(){const p=S.profile,P=plan(TODAY),tr=trainFor(TODAY),R=S.rep||{}
  l.push('','ULTIMI 7 GIORNI (peso · pasti fatti · acqua · energia/fame/stomaco/sonno/stress 1-5 · allenamento):');
  for(let i=6;i>=0;i--){const d=addD(TODAY,-i),L=S.log[d]||{},m=L.meals||{};l.push(d+': '+(L.w?L.w+' kg':'–')+' · pasti '+['c','p','d','s'].filter(k=>m[k]).length+'/4 · acqua '+(L.water||0)+'/8 · '+['en','fa','sto','sl','st'].map(k=>L[k]||'–').join('/')+' · '+(L.trDone?'palestra fatta':L.walk?'camminata':(L.home||[]).length?'casa: '+L.home.join(','):'–'))}
  const tw=trainFor(TODAY)||'A',pv=W[tw][1].map((e,i)=>{const x=prevSets(tw,i);return x.length&&x[0]&&x[0][1]?e[0]+' '+x.map(y=>(y[0]||'–')+'kg×'+(y[1]||'–')).join(' '):''}).filter(Boolean);if(pv.length)l.push('Ultimi carichi scheda '+tw+': '+pv.join('; '));
+ l.push('','ALIMENTI DELL\'APP (usa questi nomi nei link): '+Object.keys(F).filter(k=>R[k]!=='').map(k=>F[k][0]).join(', '));
+ l.push('RICETTE DELL\'APP: '+Object.keys(SLOT).map(s=>SLOT[s]+': '+M[s].map(r=>r[0]).join(' / ')).join(' || '));
+ l.push('Link dell\'app: '+location.origin+location.pathname);
  return l.join('\n')}
 window.copyAI=b=>{const t=aiData();navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiati ✓ Ora incollali nella chat di Claude';setTimeout(()=>b.textContent='📋 Copia i miei dati per Claude',3000)},()=>alert(t))};
+const findF=n=>{n=nrm(n.trim());if(!n)return null;let k=Object.keys(F).find(x=>nrm(F[x][0])===n)||Object.keys(F).find(x=>nrm(F[x][0]).startsWith(n))||Object.keys(F).find(x=>nrm(F[x][0]).includes(n));return k||foodIn(n)};
+const findS=n=>SL[nrm(n.trim())]||null;
+function parseDo(t){return t.split(';').map(x=>x.trim()).filter(Boolean).map(c=>{const i=c.indexOf(':'),ty=nrm(c.slice(0,i).trim()),v=c.slice(i+1).trim();
+ if(ty==='togli'){const k=findF(v);return k?{d:'Togliere '+F[k][0].toLowerCase()+' da tutti i pasti',f:()=>{S.rep=S.rep||{};S.rep[k]=''}}:{e:'Non trovo «'+v+'» tra gli alimenti'}}
+ if(ty==='sostituisci'){const [a,b]=v.split('>'),k=findF(a||''),r=findF(b||'');return k&&r?{d:'Usare '+F[r][0].toLowerCase()+' al posto di '+F[k][0].toLowerCase(),f:()=>{S.rep=S.rep||{};delete S.rep[r];S.rep[k]=r;for(const x in S.rep)if(S.rep[x]===k)S.rep[x]=r}}:{e:'Non trovo '+(!k?'«'+a+'»':'«'+b+'»')+' tra gli alimenti'}}
+ if(ty==='cambia'){const sl=findS(v);return sl?{d:'Cambiare '+SLOT[sl].toLowerCase()+' di oggi con un altro piatto',f:()=>{const L=day(TODAY);L.sw=L.sw||{};L.sw[sl]=(L.sw[sl]||0)+1}}:{e:'Pasto «'+v+'» non riconosciuto'}}
+ if(ty==='piatto'){const [a,b]=v.split('>'),sl=findS(a||''),q=nrm(b||'');const i=sl?M[sl].findIndex(r=>nrm(r[0])===q):-1,j=i>=0?i:sl?M[sl].findIndex(r=>nrm(r[0]).includes(q)):-1;return j>=0?{d:SLOT[sl]+' di oggi: '+M[sl][j][0],f:()=>{const L=day(TODAY);L.sw=L.sw||{};L.sw[sl]=j-dayIdx(TODAY)-OFF[sl]}}:{e:'Non trovo la ricetta «'+b+'»'}}
+ if(ty==='nuova'){const [a,rest]=[v.slice(0,v.indexOf('>')),v.slice(v.indexOf('>')+1)],sl=findS(a),pr=rest.split('|'),nm=(pr[0]||'').trim(),it={},bad=[];
+  (pr[1]||'').split(',').forEach(x=>{const m=x.trim().match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*g$/i);if(!m){if(x.trim())bad.push(x.trim());return}const k=findF(m[1]);if(k)it[k]=(it[k]||0)+parseFloat(m[2].replace(',','.'));else bad.push(m[1])});
+  const st=(pr[2]||'').split(/(?<=\.)\s+/).map(x=>x.trim()).filter(Boolean);
+  if(!sl||!nm||!Object.keys(it).length||bad.length)return {e:'Ricetta «'+nm+'»: '+(bad.length?'non conosco '+bad.join(', '):'dati incompleti')};
+  const n=nut(it);return {d:'Nuova ricetta per '+SLOT[sl].toLowerCase()+': «'+nm+'» ('+Math.round(n[0])+' kcal, '+Math.round(n[1])+' g prot., '+Math.round(n[3])+' g grassi), messa nel piano di oggi',f:()=>{const r=[nm,it,st,0,'Ricetta della tua assistente IA.'];S.myR=S.myR||{};(S.myR[sl]=S.myR[sl]||[]).push(r);M[sl].push(r);const L=day(TODAY);L.sw=L.sw||{};L.sw[sl]=M[sl].length-1-dayIdx(TODAY)-OFF[sl]}}}
+ return {e:'Comando non riconosciuto: '+c}})}
+function pendCard(){if(!S.pend)return '';const cs=parseDo(S.pend),ok=cs.filter(c=>c.f);return `<div class="card" style="border-color:#4dd0ff"><h2>🤖 La tua assistente IA propone</h2><ul class="ing">${cs.map(c=>`<li>${c.f?'✅ '+esc(c.d):'⚠️ '+esc(c.e)}</li>`).join('')}</ul><div class="row" style="margin-top:12px">${ok.length?`<button class="p grow" onclick="doApply()">Applica</button>`:''}<button onclick="S.pend='';save();render()">Annulla</button></div></div>`}
+window.doApply=()=>{parseDo(S.pend).forEach(c=>c.f&&c.f());S.pend='';save();render()};
 window.copyList=(b,i)=>{navigator.clipboard.writeText(_sl[i]).then(()=>{const o=b.textContent;b.textContent='Copiata ✓';setTimeout(()=>b.textContent=o,1500)},()=>alert(_sl[i]))};
 const TINT={c:['☕','rgba(255,180,84,.16)'],p:['🥗','rgba(61,220,151,.14)'],d:['🍽','rgba(96,165,250,.16)'],s:['🍎','rgba(255,61,129,.14)']};
 function macHTML(n,goal){return `<div class="mac"><div><b>${Math.round(n[0])}</b><span>kcal${goal?' / '+goal:''}</span></div><div><b>${Math.round(n[1])}</b><span>proteine g</span></div><div><b>${Math.round(n[2])}</b><span>carbo g</span></div><div><b>${Math.round(n[3])}</b><span>grassi g</span></div><div><b>${Math.round(n[4])}</b><span>fibra g</span></div></div>`}
@@ -548,7 +568,7 @@ V.oggi=()=>{const L=day(cur),P=plan(cur),tr=trainFor(cur),tot=[0,0,0,0,0];for(co
  const a=avg7(cur);
  return `<div class="row between datebar"><button onclick="go(-1)">‹</button><b>${cur===TODAY?'Oggi':''} ${new Date(cur+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b><button onclick="go(1)">›</button></div>
  ${due&&cur===TODAY?`<div class="card" style="border-color:var(--g)"><b>È il momento della revisione settimanale</b><p class="note">Controllo i tuoi dati e, se serve, aggiusto il piano.</p><button class="p" onclick="show('misure')">Vai alla revisione</button></div>`:''}
- ${cur===TODAY?coach():''}
+ ${cur===TODAY?pendCard():''}${cur===TODAY?coach():''}
   ${cur===TODAY&&!S.calDone?`<div class="card amw"><b>🔔 Fatti avvisare da me anche con l'app chiusa</b><p class="note">Un tocco: aggiungo la tua giornata al calendario del telefono e ti chiamo io a ogni orario.</p><div class="row"><button class="p grow" onclick="calendar()">Attiva gli avvisi</button><button onclick="S.calDone=1;save();render()">Già fatto</button></div></div>`:''}
   ${hero(L,P,tot)}
   ${missionCard()}
