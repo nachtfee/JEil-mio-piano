@@ -53,6 +53,8 @@ details summary{cursor:pointer;font-weight:600}
 .say{font-size:15px;font-weight:600;margin:14px 0 0}
 .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.07);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
 .ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.av{border-radius:50%;object-fit:cover;flex:none;border:3px solid transparent;background:linear-gradient(#17191f,#17191f) padding-box,var(--grad) border-box;display:flex;align-items:center;justify-content:center}
+.coach{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px}.bub{background:var(--card);border:1px solid #4a2c3a;border-radius:6px 22px 22px 22px;padding:12px 14px;flex:1}.bub b{font-size:12px;color:var(--a);text-transform:uppercase;letter-spacing:.5px}.bub p{margin:4px 0 0;font-size:16px;font-weight:600;line-height:1.35}
 .tm{display:flex;align-items:center;gap:10px;margin:22px 4px 0}.tm b{background:var(--grad);color:#fff;border-radius:99px;padding:3px 11px;font-size:13px}.tm span{font-weight:750;font-size:17px}.tm+.card{margin-top:8px}
 .amw{border-color:#4a2c3a;background:linear-gradient(135deg,#221a24,#17191f)}.tip{margin:4px 6px}
 .datebar b{text-transform:capitalize}.datebar button{border-radius:50%;width:40px;height:40px;padding:0}
@@ -163,7 +165,7 @@ const DEF={profile:{name:'',birth:'',height:0,startWeight:0,goalWeight:0,trainDa
  kcal:0,log:{},perim:[],supps:[],adj:[],lastReview:'',slow:0,shop:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'));
 S.profile=Object.assign({},DEF.profile,S.profile);
-try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});localStorage.setItem(K,JSON.stringify(S))}history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(location.hash.startsWith('#p=')){const q=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(typeof q.a==='string'&&q.a.startsWith('data:image/'))S.avatar=q.a;if(!S.profile.height){Object.assign(S.profile,{name:String(q.n||''),birth:String(q.b||''),height:+q.h||0,startWeight:+q.w||0,goalWeight:+q.g||0});}localStorage.setItem(K,JSON.stringify(S));history.replaceState(null,'',location.pathname)}}catch(e){}
 if(!S.supps.length&&!S.suppSeed){S.suppSeed=1;S.supps=[{id:'vd',name:'Nutrilite Vitamina D',dose:'1 compressa, a fine pranzo',time:'13:00'},{id:'o3',name:'Nutrilite Omega-3 Triple Strength',dose:'1 perla, a fine pranzo',time:'13:00'}]}
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
@@ -231,6 +233,29 @@ window.water=n=>{const L=day(cur);L.water=Math.max(0,(L.water||0)+n);save();rend
 window.tgSupp=id=>{const L=day(cur);L.supp=L.supp||{};L.supp[id]=!L.supp[id];save();render()};
 window.tgPer=()=>{const L=day(cur);L.per=!L.per;save();render()};
 function streak(){let n=0,d=TODAY;const ok=x=>{const l=S.log[x];return l&&(l.w||Object.values(l.meals||{}).some(Boolean))};if(!ok(d))d=addD(d,-1);while(ok(d)){n++;d=addD(d,-1)}return n}
+function avatar(sz){return S.avatar?`<img class="av" style="width:${sz}px;height:${sz}px" src="${esc(S.avatar)}" alt="">`:`<div class="av" style="width:${sz}px;height:${sz}px;font-size:${sz*.5}px">💪</div>`}
+function coach(){const n=S.profile.name||'',L=S.log[TODAY]||{},m=L.meals||{},sp=L.supp||{},now=new Date(),h=now.getHours()+now.getMinutes()/60,tr=trainFor(TODAY);
+ const y=S.log[addD(TODAY,-1)],seen=y&&(y.w||Object.values(y.meals||{}).some(Boolean)),old=Object.keys(S.log).some(k=>k<addD(TODAY,-1));
+ const need=Math.max(0,Math.min(8,Math.round((h-7.5)/13*8))),w=L.water||0;
+ const todo=[[7.5,!L.w&&h<12,'Prima di tutto: bilancia. Adesso, a digiuno. Poi un bicchiere d\'acqua.'],
+  [8,!m.c&&h<11.5,'Colazione. Non si salta: a stomaco vuoto la gastrite si fa sentire e stasera avresti troppa fame.'],
+  [9,w<need-2,'Sei indietro con l\'acqua: '+w+' bicchieri su 8. Bevine due adesso, ti aspetto.'],
+  [13,!m.p&&h<16,'A tavola. Il pranzo è già pesato: mangia con calma, seduta, senza telefono.'],
+  [13.3,m.p&&S.supps.some(x=>!sp[x.id]),'Hai pranzato: ora Vitamina D e Omega-3. Subito, a stomaco pieno.'],
+  [16.5,!m.s&&h<19,'Spuntino. Serve ad arrivare a cena senza fame da lupi: non saltarlo.'],
+  [18.5,!(L.trDone||L.walk)&&h<21.5,tr?'Oggi c\'è palestra. Borsa, scarpe e vai: quando entri il più è fatto.':'Scarpe ai piedi: 30 minuti di camminata a passo svelto. Niente scuse.'],
+  [20,!m.d&&h<23,'Cena. Cucina quello che c\'è nel piano e chiudi la cucina dopo.'],
+  [21.5,!L.en,'Ultima cosa: dimmi com\'è andata oggi. Trenta secondi.'],
+  [22.75,true,'Telefono giù e a letto. Otto ore: domani ti voglio in forma.']];
+ const done=missions(TODAY).filter(x=>x[2]).length;let msg;
+ const due=todo.filter(t=>h>=t[0]&&t[1]);
+ if(done===6&&h<22.75)msg='Giornata perfetta'+(n?', '+n:'')+'. Sono fiera di te. Ora riposati.';
+ else if(due.length)msg=due[due.length-1][2];
+ else if(h<7.5)msg='Buongiorno'+(n?' '+n:'')+'! Alle 7:30 bilancia, poi colazione.';
+ else{const nx=todo.find(t=>t[0]>h&&t[0]<22);const hh=nx?Math.floor(nx[0])+':'+String(Math.round(nx[0]%1*60)).padStart(2,'0'):'';msg='Brava, sei in pari. '+(nx?'Prossimo appuntamento alle '+hh+'. Fino ad allora, acqua.':'Per oggi hai fatto tutto quello che serviva.')}
+ if(old&&!seen&&done<6&&h<22.75)msg='Ieri non ti ho vista. Nessun dramma: oggi si riparte. '+msg;
+ return `<div class="coach">${avatar(64)}<div class="bub"><b>La tua coach</b><p>${msg}</p></div></div>`}
+window.setAvatar=f=>{if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);S.avatar=c.toDataURL('image/jpeg',.7);save();render()};im.src=URL.createObjectURL(f)};
 function missions(d){const L=S.log[d]||{},m=L.meals||{},sp=L.supp||{};return [['⚖️','Peso del mattino',!!L.w],['🍽','Tutti e 4 i pasti',['c','p','d','s'].every(k=>m[k])],['💧','8 bicchieri d\'acqua',(L.water||0)>=8],['💊','Integratori presi',S.supps.length>0&&S.supps.every(x=>sp[x.id])],['🏃‍♀️',trainFor(d)?'Palestra fatta':'Camminata fatta',!!(L.trDone||L.walk)],['🌙','Riepilogo della sera',!!L.en]]}
 function missionCard(){const ms=missions(cur),n=ms.filter(x=>x[2]).length,st=streak();let wk=0;for(let i=0;i<7;i++)if(missions(addD(TODAY,-i)).filter(x=>x[2]).length>=5)wk++;
  const badge=st>=30?'💎 30 giorni: sei una macchina':st>=14?'🥇 2 settimane di fila':st>=7?'🥈 Una settimana intera':st>=3?'🥉 3 giorni di fila':'';
@@ -250,7 +275,8 @@ V.oggi=()=>{const L=day(cur),P=plan(cur),tr=trainFor(cur),tot=[0,0,0,0,0];for(co
  const a=avg7(cur);
  return `<div class="row between datebar"><button onclick="go(-1)">‹</button><b>${cur===TODAY?'Oggi':''} ${new Date(cur+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b><button onclick="go(1)">›</button></div>
  ${due&&cur===TODAY?`<div class="card" style="border-color:var(--g)"><b>È il momento della revisione settimanale</b><p class="note">Controllo i tuoi dati e, se serve, aggiusto il piano.</p><button class="p" onclick="show('misure')">Vai alla revisione</button></div>`:''}
- ${hero(L,P,tot)}
+ ${cur===TODAY?coach():''}
+  ${hero(L,P,tot)}
   ${missionCard()}
   ${T('07:30','Sveglia e peso')}
   <div class="card"><label style="margin-top:0">Peso a digiuno, dopo il bagno (kg)</label><input inputmode="decimal" value="${L.w||''}" placeholder="es. 79,4" onchange="setW(this.value)">
@@ -322,6 +348,7 @@ V.altro=()=>{const p=S.profile;return `<div class="card"><h2>I miei integratori<
  <details><summary class="note">Cosa non ti serve, e perché</summary><ul class="ing"><li><b>Double X</b>: l'etichetta lo sconsiglia con alterazioni della funzione biliare. Per te no.</li><li><b>Daily</b>: contiene 10 mg di ferro, che può irritare la gastrite. Si decide solo dopo le analisi.</li><li><b>Balance Within Probiotics</b> e <b>bodykey Frappé</b>: contengono latte; il Frappé ha anche molto zucchero.</li><li><b>bodykey Tisana</b>: mate, tè verde e liquirizia, non adatta alla gastrite.</li><li><b>CLA 500</b>: effetto sul peso minimo e disturbi digestivi possibili.</li><li><b>Appetite Controller</b> e <b>Fibre Powder</b>: il menu arriva già a 22-40 g di fibra al giorno.</li><li><b>Cal Mag D Plus</b>: la vitamina D la prendi già; calcio e magnesio si valutano con le analisi.</li></ul><p class="note">Nessun integratore fa dimagrire: il lavoro lo fanno menu, palestra e costanza.</p></details>
  ${S.supps.map(x=>`<div class="row" style="margin:6px 0"><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.time)} · ${esc(x.dose)}</div></div><button class="s" onclick="delSupp('${x.id}')">Elimina</button></div>`).join('')}
  <label>Nome del prodotto</label><input id="sn"><div class="grid2"><div><label>Dose</label><input id="sd" placeholder="es. 1 compressa"></div><div><label>Orario</label><input id="st" type="time" value="08:00"></div></div><p><button class="p" onclick="addSupp()">Aggiungi</button></p></div>
+ <div class="card"><h2>La tua coach</h2><div class="row">${avatar(72)}<div class="grow"><p class="note" style="margin:0">È lei che ti dice cosa fare, momento per momento.</p><label class="btn" style="display:inline-block;margin-top:8px;color:var(--tx);font-size:14px">Cambia foto<input type="file" accept="image/*" hidden onchange="setAvatar(this.files[0])"></label></div></div></div>
  <div class="card"><h2>Promemoria</h2><p class="note"><b>Consigliato:</b> aggiungi la tua giornata al calendario del telefono. Gli avvisi suonano ogni giorno all'ora giusta, anche con l'app chiusa.</p><p><button class="p" onclick="calendar()">📅 Aggiungi al calendario</button></p><p class="note">Si scarica un file: aprilo e scegli il tuo calendario. Se cambi i giorni di palestra, rifallo.</p><p class="note">In più, avvisi dell'app (solo quando è aperta o usata da poco):</p><button onclick="askNotif()">${('Notification' in window)&&Notification.permission==='granted'?'Avvisi dell\'app attivi ✓':'Attiva avvisi dell\'app'}</button></div>
  <div class="card"><h2>Profilo</h2><div class="grid2"><div><label>Data di nascita</label><input type="date" value="${p.birth}" onchange="setP('birth',this.value)"></div><div><label>Altezza (cm)</label><input inputmode="numeric" value="${p.height}" onchange="setP('height',this.value)"></div><div><label>Peso iniziale (kg)</label><input inputmode="decimal" value="${p.startWeight}" onchange="setP('startWeight',this.value)"></div><div><label>Peso obiettivo (kg)</label><input inputmode="decimal" value="${p.goalWeight}" onchange="setP('goalWeight',this.value)"></div></div>
  <label>Data delle ultime analisi del sangue</label><input type="date" value="${p.blood}" onchange="setP('blood',this.value)">${p.blood?'':'<p class="note warn">Analisi ancora da fare: portale al medico prima di cambiare integratori.</p>'}
